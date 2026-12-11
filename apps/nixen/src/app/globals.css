@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "@ecosistema/diseno/estilos.css";
+@source "../../../../packages/diseno/src";
+@source "../../../../packages/legal/src";
+
+/* =====================================================================
+   IDENTIDAD DE NIXEN (contrastes AA verificados sobre --fondo y --superficie-alta)
+   ===================================================================== */
+:root {
+  --fondo: #07060c;
+  --superficie: #0e0c17;
+  --superficie-alta: #161325;
+  --texto: #f2f0fa;
+  --texto-suave: #b3aec8;
+  --texto-tenue: #8b85a3;
+  --borde: rgb(200 190 255 / 0.09);
+  --borde-fuerte: rgb(200 190 255 / 0.18);
+  --acento: #a78bfa;
+  --acento-suave: rgb(167 139 250 / 0.1);
+  --sobre-acento: #12082a;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.005em;
+}
+
+/* =====================================================================
+   MOTIVO (solo transform y opacity; arranca tras la carga y se pausa fuera de pantalla)
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .nixen-ruta-x {
+    animation: nixen-ruta-x 9s ease-in-out infinite;
+  }
+  [data-animar="si"] .nixen-ruta-y {
+    animation: nixen-ruta-y 9s ease-in-out infinite;
+  }
+  [data-animar="si"] .nixen-aura {
+    animation: nixen-aura 2.4s ease-out infinite;
+  }
+  [data-animar="si"] .nixen-luz {
+    animation: nixen-luz 1.8s ease-in-out infinite alternate;
+  }
+  [data-animar="si"] .nixen-tarea-x {
+    animation: nixen-tarea-x 5s ease-in-out infinite;
+  }
+  [data-animar="si"] .nixen-tarea-y {
+    animation: nixen-tarea-y 5s ease-in-out -2.5s infinite;
+  }
+  [data-animar="si"] .nixen-linea {
+    animation: nixen-linea 6s ease-in-out infinite;
+  }
+  [data-animar="si"] .nixen-gasto {
+    animation: nixen-gasto 3s ease-in-out infinite alternate;
+  }
+}
+
+.nixen-aura {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* El agente camina 1,5 unidades por un eje del suelo y vuelve. */
+@keyframes nixen-ruta-x {
+  0%,
+  15%,
+  100% {
+    transform: translate(0, 0);
+  }
+  45%,
+  65% {
+    transform: translate(44px, 25.5px);
+  }
+}
+
+@keyframes nixen-ruta-y {
+  0%,
+  15%,
+  100% {
+    transform: translate(0, 0);
+  }
+  45%,
+  65% {
+    transform: translate(-44px, 25.5px);
+  }
+}
+
+@keyframes nixen-aura {
+  from {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes nixen-luz {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Una tarea va del centro de Ventas al de la sala vecina. */
+@keyframes nixen-tarea-x {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(141px, 81.6px);
+    opacity: 0;
+  }
+}
+
+@keyframes nixen-tarea-y {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-141px, 81.6px);
+    opacity: 0;
+  }
+}
+
+@keyframes nixen-linea {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  12%,
+  30% {
+    opacity: 1;
+  }
+}
+
+@keyframes nixen-gasto {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}

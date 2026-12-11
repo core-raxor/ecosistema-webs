@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "@ecosistema/diseno/estilos.css";
+@source "../../../../packages/diseno/src";
+@source "../../../../packages/legal/src";
+
+/* =====================================================================
+   IDENTIDAD DE AELOR (contrastes AA verificados sobre --fondo y --superficie-alta)
+   ===================================================================== */
+:root {
+  --fondo: #05070d;
+  --superficie: #0b0f1a;
+  --superficie-alta: #121827;
+  --texto: #eef2fb;
+  --texto-suave: #aab3c8;
+  --texto-tenue: #828ca3;
+  --borde: rgb(200 215 255 / 0.09);
+  --borde-fuerte: rgb(200 215 255 / 0.18);
+  --acento: #6b8fff;
+  --acento-suave: rgb(107 143 255 / 0.1);
+  --sobre-acento: #020a24;
+}
+
+/* Unbounded es ancha: se compensa con un poco menos de tamaño. */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+h1 {
+  font-size: clamp(2.1rem, 5.4vw, 4.4rem) !important;
+}
+
+/* =====================================================================
+   MOTIVO (solo transform y opacity; arranca tras la carga y se pausa fuera de pantalla)
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .aelor-modulo-1 {
+    animation: aelor-modulo-1 9s cubic-bezier(0.2, 0.8, 0.2, 1) -7.5s infinite;
+  }
+  [data-animar="si"] .aelor-modulo-2 {
+    animation: aelor-modulo-2 9s cubic-bezier(0.2, 0.8, 0.2, 1) -7.5s infinite;
+  }
+  [data-animar="si"] .aelor-modulo-3 {
+    animation: aelor-modulo-3 9s cubic-bezier(0.2, 0.8, 0.2, 1) -7.5s infinite;
+  }
+  [data-animar="si"] .aelor-pendiente {
+    animation: aelor-pendiente 1.6s ease-in-out infinite alternate;
+  }
+}
+
+/* Cada módulo encaja en su lugar por turno, la app queda completa y se reinicia.
+   Sin animación se ve la app ya armada. */
+@keyframes aelor-modulo-1 {
+  0%,
+  6% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  14%,
+  90% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aelor-modulo-2 {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  28%,
+  90% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aelor-modulo-3 {
+  0%,
+  34% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  42%,
+  90% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aelor-pendiente {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,3 +1,7 @@
+/**
+ * Datos derivados de la web, ya validados. Este archivo es igual en las 6 webs de venta:
+ * lo propio de cada marca está en `contenido.ts` y en `identidad/`.
+ */
 import {
   ContenidoMarca,
   DEFINICIONES,
@@ -13,12 +17,11 @@ import {
 import type { ConfigWeb } from "@ecosistema/formularios";
 import { asegurarAvisoListo } from "@ecosistema/legal";
 import type { Sitio } from "@ecosistema/seo";
-import { contenido as entrada } from "./contenido/ixera";
+import { contenido as entrada } from "./contenido";
 
-/** Todo lo que la web de Ixera necesita, ya validado. */
-export const MARCA = "ixera" as const;
-export const ficha = ECOSISTEMA[MARCA];
 export const contenido = ContenidoMarca.parse(entrada);
+export const MARCA = contenido.marca;
+export const ficha = ECOSISTEMA[MARCA];
 
 /** En desarrollo y vista previa se ven borradores y marcadores; en producción, nunca. */
 export const conBorradores = mostrarBorradores(process.env);

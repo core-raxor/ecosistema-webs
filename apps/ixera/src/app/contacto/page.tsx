@@ -1,7 +1,13 @@
 import { CONTACTO } from "@ecosistema/contenido";
-import { BotonesContacto, Contenedor, DatosContacto, Formulario } from "@ecosistema/diseno";
+import {
+  BotonesContacto,
+  CabeceraPagina,
+  Contenedor,
+  DatosContacto,
+  Formulario,
+} from "@ecosistema/diseno";
 import { metadatosDePagina } from "@ecosistema/seo";
-import { CabeceraPagina } from "@/componentes/Paginas";
+
 import { MARCA, ficha, formularios } from "@/sitio";
 
 const descripcion = `Escríbeme por el formulario, WhatsApp o correo y conversemos sobre ${ficha.nombre} para tu negocio.`;

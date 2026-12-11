@@ -2,20 +2,21 @@ import { Navegacion, Pie, RanuraChat } from "@ecosistema/diseno";
 import { JsonLd, jsonLdOrganizacion, jsonLdSitioWeb, metadatosDelSitio } from "@ecosistema/seo";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { archivo, mono } from "@/identidad/fuentes";
+import { clasesFuentes } from "@/identidad/fuentes";
+import { TEMA } from "@/identidad/tema";
 import { MARCA, accionPrincipal, contenido, enlaces, ficha, sitio } from "@/sitio";
 import "./globals.css";
 
 export const metadata: Metadata = metadatosDelSitio(sitio);
 
 export const viewport: Viewport = {
-  themeColor: "#05080b",
+  themeColor: TEMA.fondo,
   colorScheme: "dark",
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es" className={`${archivo.variable} ${mono.variable}`}>
+    <html lang="es" className={clasesFuentes}>
       <body>
         <a href="#contenido" className="saltar-al-contenido">
           Saltar al contenido

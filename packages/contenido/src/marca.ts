@@ -12,6 +12,16 @@ export const Referencia = Texto.max(40)
   .regex(/^(estilo|tipo) /i, 'debe empezar con "estilo" o "tipo" (p. ej. "estilo Jarvis")')
   .refine((t) => !/marvel/i.test(t), "no se puede mencionar a Marvel");
 
+/** Títulos de las secciones de la portada (cada marca les da su voz). */
+export const TextosSecciones = z.object({
+  productos: z.object({ titulo: Texto.max(80), descripcion: Texto.max(200) }),
+  servicios: z.object({ titulo: Texto.max(80), descripcion: Texto.max(200) }),
+  proceso: z.object({ titulo: Texto.max(80) }),
+  preguntas: z.object({ titulo: Texto.max(80) }),
+  cierre: z.object({ titulo: Texto.max(100) }),
+});
+export type TextosSecciones = z.infer<typeof TextosSecciones>;
+
 /** Contenido de una de las 6 webs de venta. */
 export const ContenidoMarca = z.object({
   marca: EsquemaMarcaDeVenta,
@@ -19,6 +29,7 @@ export const ContenidoMarca = z.object({
   /** Frase corta bajo el nombre. */
   lema: Texto.max(120),
   hero: Hero,
+  secciones: TextosSecciones,
   productos: listaDe(Producto),
   servicios: listaDe(Servicio),
   proceso: z.array(Paso).max(6),

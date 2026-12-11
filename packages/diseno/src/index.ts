@@ -10,3 +10,5 @@ export { Pie } from "./Pie";
 export { LlamadaFinal, ListaProceso, PreguntasFrecuentes, RanuraChat } from "./Secciones";
 export { TextoContenido } from "./Texto";
 export { cx } from "./utilidades";
+export { ContenedorMotivo } from "./ContenedorMotivo";
+export { CabeceraPagina, HeroVenta, ListadoOfertas, PaginaDetalle } from "./Plantillas";

@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "@ecosistema/diseno/estilos.css";
+@source "../../../../packages/diseno/src";
+@source "../../../../packages/legal/src";
+
+/* =====================================================================
+   IDENTIDAD DE DEXTOR (contrastes AA verificados sobre --fondo y --superficie-alta)
+   ===================================================================== */
+:root {
+  --fondo: #070806;
+  --superficie: #0e100c;
+  --superficie-alta: #161912;
+  --texto: #f1f5ea;
+  --texto-suave: #b2baa6;
+  --texto-tenue: #8a9380;
+  --borde: rgb(220 240 200 / 0.09);
+  --borde-fuerte: rgb(220 240 200 / 0.18);
+  --acento: #c6f432;
+  --acento-suave: rgb(198 244 50 / 0.1);
+  --sobre-acento: #141a02;
+}
+
+:root {
+  --fuente-titulos: var(--fuente-texto);
+}
+
+h1,
+h2,
+h3 {
+  font-stretch: 85%;
+  letter-spacing: -0.01em;
+}
+
+/* =====================================================================
+   MOTIVO (solo transform y opacity; arranca tras la carga y se pausa fuera de pantalla)
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .dextor-mira {
+    animation: dextor-mira 7s ease-in-out infinite alternate;
+  }
+  [data-animar="si"] .dextor-vivo {
+    animation: dextor-vivo 1.2s ease-in-out infinite alternate;
+  }
+  [data-animar="si"] .dextor-nuevo {
+    animation: dextor-nuevo 4s ease-in-out -1s infinite;
+  }
+}
+
+/* La mira recorre el gráfico: el envoltorio va de -95 % a 0 con la línea en su borde. */
+@keyframes dextor-mira {
+  from {
+    transform: translateX(-95%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes dextor-vivo {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* El pedido más reciente "llega" a la lista. */
+@keyframes dextor-nuevo {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  10%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

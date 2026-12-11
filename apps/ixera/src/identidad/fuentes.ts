@@ -20,3 +20,6 @@ export const mono = JetBrains_Mono({
   display: "swap",
   preload: false,
 });
+
+/** Clases que activan las variables de fuente en <html>. */
+export const clasesFuentes = `${archivo.variable} ${mono.variable}`;

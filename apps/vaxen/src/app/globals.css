@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@import "@ecosistema/diseno/estilos.css";
+@source "../../../../packages/diseno/src";
+@source "../../../../packages/legal/src";
+
+/* =====================================================================
+   IDENTIDAD DE VAXEN (contrastes AA verificados sobre --fondo y --superficie-alta)
+   ===================================================================== */
+:root {
+  --fondo: #0b0807;
+  --superficie: #140f0d;
+  --superficie-alta: #1d1613;
+  --texto: #faf3ef;
+  --texto-suave: #c2b3ab;
+  --texto-tenue: #9a8a82;
+  --borde: rgb(255 220 200 / 0.09);
+  --borde-fuerte: rgb(255 220 200 / 0.18);
+  --acento: #ff8a5b;
+  --acento-suave: rgb(255 138 91 / 0.1);
+  --sobre-acento: #2a0e03;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+/* =====================================================================
+   MOTIVO (solo transform y opacity; arranca tras la carga y se pausa fuera de pantalla)
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .vaxen-paso-1 {
+    animation: vaxen-paso-1 11s ease-out -9.5s infinite;
+  }
+  [data-animar="si"] .vaxen-paso-2 {
+    animation: vaxen-paso-2 11s ease-out -9.5s infinite;
+  }
+  [data-animar="si"] .vaxen-paso-3 {
+    animation: vaxen-paso-3 11s ease-out -9.5s infinite;
+  }
+  [data-animar="si"] .vaxen-paso-4 {
+    animation: vaxen-paso-4 11s ease-out -9.5s infinite;
+  }
+  [data-animar="si"] .vaxen-paso-5 {
+    animation: vaxen-paso-5 11s ease-out -9.5s infinite;
+  }
+  [data-animar="si"] .vaxen-en-linea {
+    animation: vaxen-en-linea 1.6s ease-in-out infinite alternate;
+  }
+}
+
+/* Cada mensaje entra en su turno, todo queda a la vista y al final se reinicia.
+   Sin animación (o con movimiento reducido) se ve la conversación completa. */
+@keyframes vaxen-paso-1 {
+  0%,
+  4% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  9%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vaxen-paso-2 {
+  0%,
+  18% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  23%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vaxen-paso-3 {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  37%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vaxen-paso-4 {
+  0%,
+  46% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  51%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vaxen-paso-5 {
+  0%,
+  60% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  65%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vaxen-en-linea {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}

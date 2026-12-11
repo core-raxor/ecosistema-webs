@@ -1,21 +1,21 @@
+import { CabeceraPagina, ListadoOfertas } from "@ecosistema/diseno";
 import { metadatosDePagina } from "@ecosistema/seo";
-import { CabeceraPagina, ListadoOfertas } from "@/componentes/Paginas";
-import { ficha, productos } from "@/sitio";
+import { MARCA, conBorradores, contenido, productos } from "@/sitio";
 
-const titulo = "Productos";
-const descripcion = `Ofertas definidas para instalar ${ficha.nombre} en tu negocio.`;
+const { titulo, descripcion } = contenido.secciones.productos;
 
-export const metadata = metadatosDePagina({ titulo, descripcion, ruta: "/productos" });
+export const metadata = metadatosDePagina({ titulo: "Productos", descripcion, ruta: "/productos" });
 
 export default function Productos() {
   return (
     <>
-      <CabeceraPagina
-        rotulo="Productos"
-        titulo={`${ficha.nombre}, listo para instalar`}
-        descripcion={descripcion}
+      <CabeceraPagina rotulo="Productos" titulo={titulo} descripcion={descripcion} />
+      <ListadoOfertas
+        ofertas={productos}
+        rutaBase="/productos"
+        marca={MARCA}
+        mostrarPendientes={conBorradores}
       />
-      <ListadoOfertas ofertas={productos} rutaBase="/productos" />
     </>
   );
 }

@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@import "@ecosistema/diseno/estilos.css";
+@source "../../../../packages/diseno/src";
+@source "../../../../packages/legal/src";
+
+/* =====================================================================
+   IDENTIDAD DE KYREXIS (contrastes AA verificados sobre --fondo y --superficie-alta)
+   texto 17,4 · suave 10,1 · tenue 6,2 · acento 11,7 · botón 10,9
+   ===================================================================== */
+:root {
+  --fondo: #0e0c0a;
+  --superficie: #16130f;
+  --superficie-alta: #1f1b16;
+  --texto: #f6f1ea;
+  --texto-suave: #c4b9aa;
+  --texto-tenue: #9b9083;
+  --borde: rgb(255 235 210 / 0.09);
+  --borde-fuerte: rgb(255 235 210 / 0.18);
+  --acento: #e8c38e;
+  --acento-suave: rgb(232 195 142 / 0.1);
+  --sobre-acento: #1f1406;
+}
+
+/* Fraunces: títulos con un poco menos de peso y tracking, más editoriales. */
+h1,
+h2,
+h3 {
+  font-weight: 500 !important;
+  letter-spacing: -0.02em;
+}
+
+/* =====================================================================
+   MOTIVO: constelación (solo transform y opacity)
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .kyrexis-pulso-1 {
+    animation: kyrexis-pulso-1 4.2s ease-in-out 0s infinite;
+  }
+  [data-animar="si"] .kyrexis-pulso-2 {
+    animation: kyrexis-pulso-2 4.2s ease-in-out -0.7s infinite;
+  }
+  [data-animar="si"] .kyrexis-pulso-3 {
+    animation: kyrexis-pulso-3 4.2s ease-in-out -1.4s infinite;
+  }
+  [data-animar="si"] .kyrexis-pulso-4 {
+    animation: kyrexis-pulso-4 4.2s ease-in-out -2.1s infinite;
+  }
+  [data-animar="si"] .kyrexis-pulso-5 {
+    animation: kyrexis-pulso-5 4.2s ease-in-out -2.8s infinite;
+  }
+  [data-animar="si"] .kyrexis-pulso-6 {
+    animation: kyrexis-pulso-6 4.2s ease-in-out -3.5s infinite;
+  }
+  [data-animar="si"] .kyrexis-halo {
+    animation: kyrexis-halo 3.2s ease-in-out infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-orbita {
+    animation: kyrexis-orbita 5s ease-in-out infinite alternate;
+  }
+}
+
+.kyrexis-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Sin animación los pulsos no se ven (opacity 0 en el SVG): solo queda la constelación. */
+@keyframes kyrexis-pulso-1 {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(-259.8px, -65px);
+    opacity: 0;
+  }
+}
+
+@keyframes kyrexis-pulso-2 {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(0px, -130px);
+    opacity: 0;
+  }
+}
+
+@keyframes kyrexis-pulso-3 {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(259.8px, -65px);
+    opacity: 0;
+  }
+}
+
+@keyframes kyrexis-pulso-4 {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(259.8px, 65px);
+    opacity: 0;
+  }
+}
+
+@keyframes kyrexis-pulso-5 {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(0px, 130px);
+    opacity: 0;
+  }
+}
+
+@keyframes kyrexis-pulso-6 {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(-259.8px, 65px);
+    opacity: 0;
+  }
+}
+
+@keyframes kyrexis-halo {
+  from {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes kyrexis-orbita {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -19,7 +19,13 @@
     "check": "turbo run lint typecheck test build",
     "format": "prettier . --write",
     "prepare": "husky",
-    "dev:ixera": "turbo run dev --filter=@ecosistema/web-ixera"
+    "dev:ixera": "turbo run dev --filter=@ecosistema/web-ixera",
+    "dev:nixen": "turbo run dev --filter=@ecosistema/web-nixen",
+    "dev:vaxen": "turbo run dev --filter=@ecosistema/web-vaxen",
+    "dev:dextor": "turbo run dev --filter=@ecosistema/web-dextor",
+    "dev:raxor": "turbo run dev --filter=@ecosistema/web-raxor",
+    "dev:aelor": "turbo run dev --filter=@ecosistema/web-aelor",
+    "dev:kyrexis": "turbo run dev --filter=@ecosistema/web-kyrexis"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,mjs}": [

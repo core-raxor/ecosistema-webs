@@ -34,6 +34,13 @@ const marcaMinima: ContenidoMarcaEntrada = {
   marca: "vaxen",
   lema: "Chatbots que convierten conversaciones en prospectos",
   hero: { titulo: "Título", subtitulo: "Subtítulo" },
+  secciones: {
+    productos: { titulo: "Productos", descripcion: "Descripción" },
+    servicios: { titulo: "Servicios", descripcion: "Descripción" },
+    proceso: { titulo: "Proceso" },
+    preguntas: { titulo: "Preguntas" },
+    cierre: { titulo: "Cierre" },
+  },
   productos: [productoBorrador],
   servicios: [],
   proceso: [],

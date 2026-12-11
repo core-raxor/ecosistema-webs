@@ -89,11 +89,16 @@ export function jsonLdOrganizacion(sitio: Sitio): Json {
     logo: `${urlCanonica(sitio)}/icon.svg`,
     description: sitio.descripcion,
     founder: FUNDADOR,
-    parentOrganization: {
-      "@type": "Organization",
-      name: ECOSISTEMA.kyrexis.nombre,
-      url: `https://${ECOSISTEMA.kyrexis.dominio}`,
-    },
+    // La marca personal es la matriz del resto; ella misma no tiene matriz.
+    ...(sitio.dominio === ECOSISTEMA.kyrexis.dominio
+      ? {}
+      : {
+          parentOrganization: {
+            "@type": "Organization",
+            name: ECOSISTEMA.kyrexis.nombre,
+            url: `https://${ECOSISTEMA.kyrexis.dominio}`,
+          },
+        }),
   };
 }
 
