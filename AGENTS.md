@@ -1,241 +1,78 @@
-# AGENTS.MD — Ecosistema Webs NextJS
+# AGENTS.md — Mapa del repo para agentes de IA
 
-Guía operativa para agentes IA que trabajan en este repositorio.
-Léela completa antes de hacer cualquier cambio.
+Lee esto antes de editar. Las reglas de capas las hace cumplir ESLint (`eslint.config.mjs`).
 
----
+## 1. Qué es
 
-## 1. Qué es este repo
+Monorepo (npm workspaces + Turborepo) con 7 apps Next.js 16 (App Router, React 19,
+TypeScript estricto, Tailwind v4): `kyrexis`, `ixera`, `nixen`, `vaxen`, `dextor`, `raxor`,
+`aelor`. Una app = un dominio = un proyecto de Vercel. Todo en español.
 
-Sistema multi-brand construido en Next.js 16. Seis marcas comparten una base de componentes, tipos y lógica, pero cada marca tiene su propio contenido, tema visual, SEO y configuración de página.
-
-El modelo de deploy es **1 dominio = 1 marca activa**. No hay routing por marca en las URLs — la marca se define en la variable de entorno `NEXT_PUBLIC_BRAND_SLUG` al momento del build.
-
----
-
-## 2. Modelo de deploy
-
-Cada marca vive en su propio dominio con su propio deploy:
+## 2. Capas y qué puede importar cada una
 
 ```
-nixen.co   → NEXT_PUBLIC_BRAND_SLUG=nixen   → build → deploy
-aelor.co   → NEXT_PUBLIC_BRAND_SLUG=aelor   → build → deploy
-raxor.co   → NEXT_PUBLIC_BRAND_SLUG=raxor   → build → deploy
+packages/contenido    hoja: no importa nada interno, sin React ni Next
+packages/formularios  → contenido            (sin React ni Next)
+packages/seo          → contenido
+packages/diseno       → contenido
+packages/legal        → contenido, diseno
+apps/<marca>          → cualquier paquete; nunca otra app
 ```
 
-La ruta raíz `/` renderiza la marca activa. No existen rutas `/[brand]`.
+- `diseno` y `legal` importan **valores** de `@ecosistema/contenido/cliente` (sin zod, para no
+  cargar zod en el navegador). Los tipos pueden venir de `@ecosistema/contenido`.
+- Los paquetes no pueden contener nombres de marca literales (salvo en pruebas): lo propio de
+  cada marca vive en su app o en los datos de `contenido` (`ECOSISTEMA`, `MARCAS`).
+- Ningún paquete importa de una app.
 
----
+## 3. Dónde va cada cambio
 
-## 3. Arquitectura de capas
+| Quiero cambiar…                      | Archivo                                                    |
+| ------------------------------------ | ---------------------------------------------------------- |
+| Textos, ofertas, precios, preguntas  | `apps/<marca>/src/contenido.ts`                            |
+| Colores de una marca                 | `apps/<marca>/src/app/globals.css` (+ `identidad/tema.ts`) |
+| Tipografía de una marca              | `apps/<marca>/src/identidad/fuentes.ts`                    |
+| Motivo/animación del hero            | `identidad/Motivo.tsx` + keyframes en `globals.css`        |
+| Forma de los datos (campos, límites) | `packages/contenido/src/*.ts` (afecta a las 7 webs)        |
+| Componentes o plantillas comunes     | `packages/diseno/src/`                                     |
+| Campos de formularios                | `packages/contenido/src/formularios.ts`                    |
+| Contacto (WhatsApp, correo, frases)  | `packages/contenido/src/contacto.ts`                       |
+| Aviso de privacidad                  | `packages/legal/src/aviso.ts`                              |
 
-Las capas van de más pura (hoja) a más permisiva (raíz). Las dependencias solo fluyen hacia abajo.
+`apps/<marca>/src/sitio.ts` es idéntico en las 6 webs de venta. Kyrexis tiene el suyo
+(mentorías, servicios especializados, cursos y comunidad).
 
-```
-┌─────────────────────────────────────────┐
-│  app/                                   │  ← puede importar desde todo
-├─────────────────────────────────────────┤
-│  components/brand/                      │  ← puede importar desde shared, core, types
-├─────────────────────────────────────────┤
-│  components/shared/                     │  ← puede importar desde core y types
-├─────────────────────────────────────────┤
-│  lib/core/                              │  ← solo puede importar desde types y brands
-├─────────────────────────────────────────┤
-│  lib/brands/                            │  ← solo puede importar desde types
-├─────────────────────────────────────────┤
-│  lib/types/                             │  ← HOJA. No importa nada interno
-└─────────────────────────────────────────┘
-```
+## 4. Reglas que no se negocian
 
-ESLint hace cumplir estas restricciones via `no-restricted-imports` en `eslint.config.mjs`.
-**No modifiques ese archivo sin aprobación explícita.**
+1. Los paquetes compartidos no tienen lógica por marca: la diferencia va en los datos o en la app.
+2. No se inventan productos, precios, cifras, casos ni testimonios: lo que falta va con
+   `porDefinir("pista")` y en `estado: "borrador"`.
+3. "Jarvis" y "Ultron" solo como referencia descriptiva secundaria (`estilo Jarvis`,
+   `tipo Ultron`), nunca como nombre, logo ni dominio; nada de Marvel.
+4. Contrato del núcleo fijo: `packages/formularios/src/contrato.ts` es copia literal; no se edita.
+5. Secretos solo en variables de entorno; la firma HMAC se calcula en el servidor.
+6. Animaciones: solo `transform` y `opacity`, arrancan tras la carga (`[data-animar="si"]`),
+   se pausan fuera de pantalla y respetan `prefers-reduced-motion`. Nada de CSS 3D ni vidrio animado.
+7. Accesibilidad AA: contraste ≥ 4,5:1 (verificado en el comentario de cada `globals.css`),
+   foco visible, orden de encabezados correcto.
+8. Licencias permitidas: MIT, Apache-2.0, BSD, ISC, SIL OFL o dominio público.
+9. No modificar `eslint.config.mjs` sin aprobación explícita.
 
----
-
-## 4. Reglas de import por capa
-
-| Capa                 | Puede importar de                               | No puede importar de               |
-| -------------------- | ----------------------------------------------- | ---------------------------------- |
-| `lib/types/`         | nada interno                                    | todo lo demás                      |
-| `lib/brands/`        | `lib/types/`                                    | `lib/core/`, `components/`, `app/` |
-| `lib/core/`          | `lib/types/`, `lib/brands/`                     | `components/`, `app/`              |
-| `components/shared/` | `lib/types/`, `lib/core/`                       | `components/brand/`, `app/`        |
-| `components/brand/`  | `components/shared/`, `lib/types/`, `lib/core/` | `app/`                             |
-| `app/`               | todo                                            | —                                  |
-
----
-
-## 5. Cómo agregar una nueva marca
-
-Requiere exactamente **3 archivos**. No se debe tocar ningún componente.
-
-### Paso 1 — Actualizar el tipo `BrandKey`
-
-```ts
-type BrandKey = "aelor" | "dextor" | "raxor" | "ixera" | "nixen" | "vaxen" | "newbrand";
-```
-
-### Paso 2 — Crear el brand config
-
-Ruta:
-
-```
-src/lib/brands/newbrand/index.ts
-```
-
-Estructura obligatoria:
-
-1. content
-2. links & assets
-3. theme
-4. ui
-5. page
-6. seo
-
-```ts
-export const newbrand = { ... } satisfies BrandConfig;
-```
-
-### Paso 3 — Registrar en el registry
-
-```ts
-export const brands: BrandsMap = {
-  ...,
-  newbrand,
-};
-```
-
-### Checklist obligatorio
-
-- [ ] `BrandKey` actualizado
-- [ ] Brand file completo
-- [ ] Registro actualizado
-- [ ] `npm run check` pasa
-
----
-
-## 6. Cómo agregar una nueva sección
-
-Orden obligatorio:
-
-1. `src/lib/types/sections.ts`
-2. `src/lib/types/content.ts`
-3. `src/components/brand/sections/NewSection.tsx`
-4. `src/components/brand/sections/registry.tsx`
-5. actualizar todos los brand configs
-
----
-
-## 7. Archivos de alto impacto
-
-| Archivo                    | Riesgo                     |
-| -------------------------- | -------------------------- |
-| `lib/types/brand.ts`       | rompe todos los brands     |
-| `lib/types/theme.ts`       | rompe sistema visual       |
-| `lib/brands/registry.ts`   | rompe resolución de marcas |
-| `lib/core/active-brand.ts` | rompe build completo       |
-| `lib/core/theme-vars.ts`   | rompe estilos              |
-| `eslint.config.mjs`        | rompe arquitectura         |
-
----
-
-## 8. Reglas obligatorias (NO negociables)
-
-### R1 — Leer antes de editar
-
-Nunca editar sin leer el archivo completo.
-
----
-
-### R2 — No hardcodear slugs en shared
-
-❌ Incorrecto:
-
-```ts
-if (brand.slug === "aelor")
-```
-
-✔️ Correcto:
-→ usar configuración en BrandConfig
-
----
-
-### R3 — Shared no contiene lógica de marca
-
-Si es específico de una marca:
-
-- va en `components/brand/`
-- o en `lib/brands/`
-
----
-
-### R4 — Respetar capas
-
-No romper imports entre capas.
-Verificar ESLint antes de importar.
-
----
-
-### R5 — npm run check obligatorio
+## 5. Antes de dar un cambio por terminado
 
 ```bash
-npm run check
+npm run lint && npm run typecheck && npm test
+ENTORNO=vista-previa npm run check   # build de las 7 webs con borradores
 ```
 
----
+`npm run check` sin `ENTORNO` falla a propósito mientras quede contenido POR DEFINIR o el aviso
+legal sin revisar. Es el candado de producción, no un error que haya que silenciar.
 
-### R6 — No crear archivos en shared sin justificación
+## 6. Agregar una web nueva
 
----
-
-### R7 — Cambios en BrandConfig afectan todos los brands
-
----
-
-### R8 — No modificar eslint.config.mjs sin aprobación
-
----
-
-## 9. Checklist antes de cerrar cambios
-
-```
-[ ] npm run check pasa
-[ ] No hay imports ilegales
-[ ] No hay brand.slug en shared
-[ ] No hay hardcodes de marca
-[ ] Tipos globales revisados si fueron modificados
-```
-
----
-
-## 10. Variables de entorno
-
-| Variable                 | Obligatoria | Descripción                                       |
-| ------------------------ | ----------- | ------------------------------------------------- |
-| `NEXT_PUBLIC_BRAND_SLUG` | **SÍ**      | Marca activa (rompe build si falta o es inválida) |
-| `NEXT_PUBLIC_SITE_URL`   | No          | URL base (fallback a localhost)                   |
-
----
-
-## 11. Flujo de trabajo para agentes IA
-
-### Antes de editar:
-
-1. Identificar capa
-2. Leer archivo completo
-3. Verificar imports permitidos
-
-### Después:
-
-```bash
-npm run check
-```
-
----
-
-## 12. Reglas mentales clave
-
-- La lógica de marca vive en `lib/brands/`
-- Los componentes renderizan, no deciden
-- `shared` = reutilizable, nunca específico
-- Si necesitas `if (slug)` → estás rompiendo arquitectura
+1. Añadir la marca a `MARCAS` (y a `MARCAS_DE_VENTA` si vende) y a `ECOSISTEMA` en
+   `packages/contenido/src/marcas.ts`.
+2. Copiar una app de venta (`apps/ixera`), cambiar `name` y puerto en `package.json`.
+3. Reescribir `contenido.ts`, `identidad/*`, `app/globals.css` e `app/icon.svg`.
+4. Añadir `dev:<marca>` al `package.json` raíz.
+5. Verificar contraste y ejecutar el check.
