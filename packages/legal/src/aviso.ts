@@ -1,4 +1,4 @@
-import { ECOSISTEMA, MARCAS, correoPrincipal } from "@ecosistema/contenido";
+import { ECOSISTEMA, MARCAS, correoPrincipal } from "@ecosistema/contenido/cliente";
 
 /**
  * Aviso de privacidad de las 7 webs (un solo responsable: Fernando Paredes Torres).

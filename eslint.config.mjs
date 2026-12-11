@@ -86,10 +86,9 @@ export default defineConfig([
   ]),
 
   {
-    settings: {
-      next: { rootDir: "apps/*/" },
-    },
     rules: {
+      // Solo App Router: no hay carpeta pages/.
+      "@next/next/no-html-link-for-pages": "off",
       "no-console": ["warn", { allow: ["warn", "error", "info"] }],
       "@typescript-eslint/no-unused-vars": [
         "warn",
@@ -116,6 +115,27 @@ export default defineConfig([
   capaDePaquete("seo", ["contenido"]),
   capaDePaquete("diseno", ["contenido"]),
   capaDePaquete("legal", ["contenido", "diseno"]),
+
+  // diseno y legal llegan al navegador: de contenido solo pueden traer valores desde
+  // "@ecosistema/contenido/cliente" (sin zod). Los tipos sí pueden venir de la entrada principal.
+  {
+    files: ["packages/{diseno,legal}/**/*.{ts,tsx}"],
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@ecosistema/contenido",
+              allowTypeImports: true,
+              message:
+                'Importa valores desde "@ecosistema/contenido/cliente": la entrada principal incluye zod y lo mandaría al navegador.',
+            },
+          ],
+        },
+      ],
+    },
+  },
 
   // Los paquetes compartidos no nombran marcas (contenido sí: define el catálogo).
   {

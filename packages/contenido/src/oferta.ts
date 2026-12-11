@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { Slug, Texto, contienePorDefinir, sinSlugsRepetidos } from "./texto";
+import { Slug, Texto } from "./esquemas-base";
+import { contienePorDefinir, sinSlugsRepetidos } from "./texto";
 
 /** Cómo se presenta el precio. No hay pagos dentro de las webs: todo se cierra por contacto. */
 export const Precio = z.discriminatedUnion("tipo", [

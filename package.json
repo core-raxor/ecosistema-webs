@@ -18,7 +18,8 @@
     "test": "turbo run test",
     "check": "turbo run lint typecheck test build",
     "format": "prettier . --write",
-    "prepare": "husky"
+    "prepare": "husky",
+    "dev:ixera": "turbo run dev --filter=@ecosistema/web-ixera"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,mjs}": [

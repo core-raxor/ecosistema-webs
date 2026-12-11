@@ -5,14 +5,15 @@
     "build": {
       "dependsOn": ["^build"],
       "outputs": [".next/**", "!.next/cache/**"],
-      "env": ["NEXT_PUBLIC_SITE_URL"]
+      "env": ["NEXT_PUBLIC_SITE_URL", "VERCEL_ENV", "ENTORNO"]
     },
     "lint": {},
     "typecheck": {},
     "test": {},
     "dev": {
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "env": ["ENTORNO"]
     }
   }
 }

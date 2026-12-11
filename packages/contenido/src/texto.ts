@@ -1,5 +1,3 @@
-import { z } from "zod";
-
 /**
  * Marcador para contenido que Fernando todavía no ha dado.
  * Todo texto que empiece así se muestra con la etiqueta "POR DEFINIR" en desarrollo
@@ -26,15 +24,17 @@ export function contienePorDefinir(valor: unknown): boolean {
   return false;
 }
 
-/** Texto no vacío, sin espacios sobrantes. */
-export const Texto = z.string().trim().min(1, "no puede estar vacío");
-
-/** Identificador para URLs: minúsculas, números y guiones. */
-export const Slug = z
-  .string()
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "solo minúsculas, números y guiones (kebab-case)");
-
 /** Exige que los `slug` de una lista no se repitan. */
 export function sinSlugsRepetidos<T extends { slug: string }>(lista: readonly T[]): boolean {
   return new Set(lista.map((x) => x.slug)).size === lista.length;
+}
+
+/** Quita el prefijo "POR DEFINIR:" y deja la pista ("nombre del producto"). */
+export function pistaPorDefinir(texto: string): string {
+  return texto.replace(new RegExp(`^\\s*${POR_DEFINIR}:?\\s*`), "");
+}
+
+/** Texto plano para mostrar (p. ej. en un <option>): los marcadores se ven como "[pista]". */
+export function textoParaMostrar(texto: string): string {
+  return esPorDefinir(texto) ? `[${pistaPorDefinir(texto)}]` : texto;
 }

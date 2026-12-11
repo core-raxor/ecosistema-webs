@@ -8,5 +8,5 @@ export { Navegacion } from "./Navegacion";
 export { BentoOfertas, DetalleOferta, PrecioOferta, TarjetaOferta, textoPrecio } from "./Ofertas";
 export { Pie } from "./Pie";
 export { LlamadaFinal, ListaProceso, PreguntasFrecuentes, RanuraChat } from "./Secciones";
-export { TextoContenido, pistaPorDefinir } from "./Texto";
+export { TextoContenido } from "./Texto";
 export { cx } from "./utilidades";

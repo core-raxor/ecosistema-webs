@@ -1,15 +1,15 @@
 import { z } from "zod";
+import { EsquemaMarcaDeVenta, Slug, Texto } from "./esquemas-base";
 import { Hero, Pregunta, Seo } from "./comun";
-import { MarcaDeVenta } from "./marcas";
 import { EstadoOferta, Mentoria, Servicio, listaDe } from "./oferta";
-import { Slug, Texto, contienePorDefinir } from "./texto";
+import { contienePorDefinir } from "./texto";
 
 export const Caso = z
   .object({
     slug: Slug,
     titulo: Texto.max(100),
     /** Marca del ecosistema con la que se resolvió, si aplica. */
-    marca: MarcaDeVenta.optional(),
+    marca: EsquemaMarcaDeVenta.optional(),
     problema: Texto.max(600),
     solucion: Texto.max(1200),
     resultado: Texto.max(600),

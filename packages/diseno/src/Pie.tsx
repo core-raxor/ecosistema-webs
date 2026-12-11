@@ -1,4 +1,4 @@
-import { CONTACTO, ECOSISTEMA, MARCAS, type Marca } from "@ecosistema/contenido";
+import { CONTACTO, ECOSISTEMA, MARCAS, type Marca } from "@ecosistema/contenido/cliente";
 import Link from "next/link";
 import { DatosContacto } from "./Contacto";
 import { Contenedor } from "./Diseno";

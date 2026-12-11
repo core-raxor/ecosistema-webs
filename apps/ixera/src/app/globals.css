@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "@ecosistema/diseno/estilos.css";
+@source "../../../../packages/diseno/src";
+@source "../../../../packages/legal/src";
+
+/* =====================================================================
+   IDENTIDAD DE IXERA — "centro de mando que te habla"
+   Cian glaciar sobre negro frío. Contrastes (sobre --fondo #05080b):
+   texto 18.3:1 · texto-suave 9.6:1 · texto-tenue 5.8:1 · acento 13.8:1
+   (sobre --superficie-alta el mínimo es texto-tenue 5.1:1; botón 13.1:1)
+   ===================================================================== */
+:root {
+  --fondo: #05080b;
+  --superficie: #0a1116;
+  --superficie-alta: #111b22;
+  --texto: #eef6f8;
+  --texto-suave: #a7b6bd;
+  --texto-tenue: #7d8d95;
+  --borde: rgb(190 235 245 / 0.09);
+  --borde-fuerte: rgb(190 235 245 / 0.18);
+  --acento: #6ee7f9;
+  --acento-suave: rgb(110 231 249 / 0.1);
+  --sobre-acento: #021317;
+  --fuente-titulos: var(--fuente-texto);
+}
+
+/* Títulos en Archivo expandido. */
+h1,
+h2,
+h3 {
+  font-stretch: 118%;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-stretch: 125%;
+}
+
+/* =====================================================================
+   MOTIVO: onda de voz sobre un horizonte de retícula
+   Solo transform y opacity. Con movimiento reducido queda el fotograma base.
+   ===================================================================== */
+/* Las animaciones arrancan cuando la página ya cargó (atributo puesto por ActivarMotivo)
+   y se pausan fuera de pantalla. Keyframes sin variables: el compositor las anima solo. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .ixera-escaneo {
+    animation: ixera-escanear 4s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;
+  }
+  [data-animar="si"] .ixera-barra {
+    animation: ixera-latido 1.4s ease-in-out infinite alternate;
+  }
+  [data-animar="si"] .ixera-lectura {
+    animation: ixera-flotar 7s ease-in-out infinite;
+  }
+  [data-animar="si"] .ixera-cursor {
+    animation: ixera-parpadeo 1.1s steps(1) infinite;
+  }
+}
+
+/* La línea baja desde el horizonte y se desvanece (perspectiva: acelera al acercarse). */
+@keyframes ixera-escanear {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(24rem);
+    opacity: 0;
+  }
+}
+
+.ixera-barra {
+  transform-origin: 50% 50%;
+}
+
+@keyframes ixera-latido {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ixera-flotar {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-8px);
+    opacity: 0.82;
+  }
+}
+
+@keyframes ixera-parpadeo {
+  50% {
+    opacity: 0;
+  }
+}

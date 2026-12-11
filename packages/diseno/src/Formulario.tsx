@@ -10,7 +10,7 @@ import {
   type Marca,
   type Opcion,
   type OrigenOferta,
-} from "@ecosistema/contenido";
+} from "@ecosistema/contenido/cliente";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { claseBoton } from "./Diseno";

@@ -5,7 +5,8 @@
   "description": "Esquemas validados del contenido de las 7 webs: marcas, productos, servicios, Kyrexis, contacto y formularios.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./cliente": "./src/cliente.ts"
   },
   "scripts": {
     "lint": "eslint .",

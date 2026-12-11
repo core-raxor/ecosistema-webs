@@ -1,4 +1,5 @@
-import { llevaEtiquetaPorDefinir, type Oferta, type Precio } from "@ecosistema/contenido";
+import type { Oferta, Precio } from "@ecosistema/contenido";
+import { llevaEtiquetaPorDefinir } from "@ecosistema/contenido/cliente";
 import Link from "next/link";
 import { EtiquetaPorDefinir } from "./Diseno";
 import { IconoCheck, IconoFlecha } from "./Iconos";
@@ -37,12 +38,16 @@ export function TarjetaOferta({
   href,
   grande = false,
   mostrarPendientes,
+  nivelTitulo = 3,
 }: {
   oferta: Oferta;
   href: string;
   grande?: boolean;
   mostrarPendientes: boolean;
+  /** h2 si la tarjeta va directo bajo el h1 de la página; h3 si va dentro de una sección. */
+  nivelTitulo?: 2 | 3;
 }) {
+  const Titulo = nivelTitulo === 2 ? "h2" : "h3";
   const pendiente =
     mostrarPendientes && (oferta.estado === "borrador" || llevaEtiquetaPorDefinir(oferta));
   const incluye = grande ? oferta.incluye : oferta.incluye.slice(0, 3);
@@ -59,7 +64,7 @@ export function TarjetaOferta({
         <PrecioOferta precio={oferta.precio} />
       </div>
 
-      <h3
+      <Titulo
         className={cx("leading-tight font-semibold", grande ? "text-2xl sm:text-3xl" : "text-xl")}
       >
         <Link
@@ -68,7 +73,7 @@ export function TarjetaOferta({
         >
           <TextoContenido texto={oferta.nombre} />
         </Link>
-      </h3>
+      </Titulo>
       <p className="mt-3 leading-relaxed text-texto-suave">
         <TextoContenido texto={oferta.resumen} />
       </p>
@@ -100,10 +105,12 @@ export function BentoOfertas({
   ofertas,
   rutaBase,
   mostrarPendientes,
+  nivelTitulo = 3,
 }: {
   ofertas: readonly Oferta[];
   rutaBase: string;
   mostrarPendientes: boolean;
+  nivelTitulo?: 2 | 3;
 }) {
   if (ofertas.length === 0) return null;
   const indiceGrande = Math.max(
@@ -128,6 +135,7 @@ export function BentoOfertas({
             href={`${rutaBase}/${o.slug}`}
             grande={i === 0}
             mostrarPendientes={mostrarPendientes}
+            nivelTitulo={nivelTitulo}
           />
         </li>
       ))}

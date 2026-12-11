@@ -1,4 +1,5 @@
 export * from "./comun";
+export * from "./esquemas-base";
 export * from "./contacto";
 export * from "./formularios";
 export * from "./kyrexis";

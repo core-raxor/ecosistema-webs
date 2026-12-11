@@ -5,7 +5,7 @@
   "description": "Metadatos, sitemap, robots y datos estructurados (JSON-LD) de las 7 webs.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.tsx"
   },
   "scripts": {
     "lint": "eslint .",

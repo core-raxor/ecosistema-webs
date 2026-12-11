@@ -1,8 +1,7 @@
 import { z } from "zod";
+import { EsquemaMarcaDeVenta, Texto } from "./esquemas-base";
 import { Hero, Paso, Pregunta, Seo } from "./comun";
-import { MarcaDeVenta } from "./marcas";
 import { Producto, Servicio, listaDe } from "./oferta";
-import { Texto } from "./texto";
 
 /**
  * Referencia descriptiva opcional ("estilo Jarvis", "tipo Ultron").
@@ -15,7 +14,7 @@ export const Referencia = Texto.max(40)
 
 /** Contenido de una de las 6 webs de venta. */
 export const ContenidoMarca = z.object({
-  marca: MarcaDeVenta,
+  marca: EsquemaMarcaDeVenta,
   referencia: Referencia.optional(),
   /** Frase corta bajo el nombre. */
   lema: Texto.max(120),

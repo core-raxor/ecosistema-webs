@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Texto } from "./texto";
+import { Texto } from "./esquemas-base";
 
 export const Hero = z.object({
   titulo: Texto.max(90),

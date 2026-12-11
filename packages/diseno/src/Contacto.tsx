@@ -5,7 +5,7 @@ import {
   enlaceWhatsApp,
   mensajeWhatsApp,
   type Marca,
-} from "@ecosistema/contenido";
+} from "@ecosistema/contenido/cliente";
 import { EnlaceBoton } from "./Diseno";
 import { IconoCorreo, IconoWhatsApp } from "./Iconos";
 import { cx } from "./utilidades";

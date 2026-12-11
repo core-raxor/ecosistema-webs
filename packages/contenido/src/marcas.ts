@@ -1,14 +1,10 @@
-import { z } from "zod";
-
 /** Las 7 marcas del ecosistema. */
 export const MARCAS = ["kyrexis", "ixera", "nixen", "vaxen", "dextor", "raxor", "aelor"] as const;
-export const Marca = z.enum(MARCAS);
-export type Marca = z.infer<typeof Marca>;
+export type Marca = (typeof MARCAS)[number];
 
 /** Las 6 marcas que venden un modelo de negocio (todas menos la marca personal). */
 export const MARCAS_DE_VENTA = ["ixera", "nixen", "vaxen", "dextor", "raxor", "aelor"] as const;
-export const MarcaDeVenta = z.enum(MARCAS_DE_VENTA);
-export type MarcaDeVenta = z.infer<typeof MarcaDeVenta>;
+export type MarcaDeVenta = (typeof MARCAS_DE_VENTA)[number];
 
 export type FichaDeMarca = {
   marca: Marca;

@@ -1,10 +1,5 @@
-import { POR_DEFINIR, esPorDefinir } from "@ecosistema/contenido";
+import { esPorDefinir, pistaPorDefinir } from "@ecosistema/contenido/cliente";
 import { cx } from "./utilidades";
-
-/** Quita el prefijo "POR DEFINIR:" y deja la pista ("nombre del producto"). */
-export function pistaPorDefinir(texto: string): string {
-  return texto.replace(new RegExp(`^\\s*${POR_DEFINIR}:?\\s*`), "");
-}
 
 /**
  * Muestra un texto del contenido. Si es un marcador POR DEFINIR, lo muestra como
