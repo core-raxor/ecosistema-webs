@@ -1,0 +1,22 @@
+{
+  "name": "@ecosistema/contenido",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Esquemas validados del contenido de las 7 webs: marcas, productos, servicios, Kyrexis, contacto y formularios.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@ecosistema/config": "^0.0.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

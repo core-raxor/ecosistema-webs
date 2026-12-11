@@ -1,0 +1,25 @@
+{
+  "name": "@ecosistema/formularios",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Envío de formularios al núcleo: contrato, firma HMAC, cola de respaldo y aviso por correo. Solo servidor.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ecosistema/contenido": "^0.0.0",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@ecosistema/config": "^0.0.0",
+    "vitest": "^5.1.2"
+  }
+}
