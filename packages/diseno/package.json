@@ -1,0 +1,24 @@
+{
+  "name": "@ecosistema/diseno",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Componentes accesibles y estilos base compartidos por las 7 webs. Sin lógica por marca: cada marca aporta su tema y su motivo.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./estilos.css": "./src/estilos.css"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@ecosistema/config": "^0.0.0",
+    "@types/react": "^19.3.3"
+  },
+  "dependencies": {
+    "@ecosistema/contenido": "*",
+    "next": "16.2.1",
+    "react": "19.2.4"
+  }
+}
