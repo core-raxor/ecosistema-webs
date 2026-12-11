@@ -1,0 +1,5 @@
+# Copia fiel del contrato del núcleo: no reformatear.
+packages/formularios/src/contrato.ts
+**/.next
+**/.turbo
+package-lock.json
