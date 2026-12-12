@@ -1,0 +1,4 @@
+{
+  "extends": "@ecosistema/config/tsconfig.base.json",
+  "include": ["src"]
+}

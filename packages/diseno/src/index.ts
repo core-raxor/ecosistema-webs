@@ -1,0 +1,14 @@
+export { BotonesContacto, DatosContacto } from "./Contacto";
+export { Contenedor, EnlaceBoton, EtiquetaPorDefinir, Rotulo, Seccion, claseBoton } from "./Diseno";
+export { Formulario } from "./Formulario";
+export { IconoCheck, IconoCorreo, IconoFlecha, IconoWhatsApp } from "./Iconos";
+export { Logotipo, SimboloKyrexis } from "./LogoKyrexis";
+export type { EnlaceNav } from "./MenuMovil";
+export { Navegacion } from "./Navegacion";
+export { BentoOfertas, DetalleOferta, PrecioOferta, TarjetaOferta, textoPrecio } from "./Ofertas";
+export { Pie } from "./Pie";
+export { LlamadaFinal, ListaProceso, PreguntasFrecuentes, RanuraChat } from "./Secciones";
+export { TextoContenido } from "./Texto";
+export { cx, orden } from "./utilidades";
+export { ContenedorMotivo } from "./ContenedorMotivo";
+export { CabeceraPagina, HeroVenta, ListadoOfertas, PaginaDetalle } from "./Plantillas";

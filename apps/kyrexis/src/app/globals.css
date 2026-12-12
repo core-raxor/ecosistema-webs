@@ -1,0 +1,292 @@
+@import "tailwindcss";
+@import "@ecosistema/diseno/estilos.css";
+@source "../../../../packages/diseno/src";
+@source "../../../../packages/legal/src";
+
+/* =====================================================================
+   IDENTIDAD DE KYREXIS (contrastes AA verificados sobre --fondo y --superficie-alta)
+   texto 17,4 · suave 10,1 · tenue 6,2 · acento 11,7 · botón 10,9
+   ===================================================================== */
+:root {
+  --fondo: #0e0c0a;
+  --superficie: #16130f;
+  --superficie-alta: #1f1b16;
+  --texto: #f6f1ea;
+  --texto-suave: #c4b9aa;
+  --texto-tenue: #9b9083;
+  --borde: rgb(255 235 210 / 0.09);
+  --borde-fuerte: rgb(255 235 210 / 0.18);
+  --acento: #e8c38e;
+  --acento-suave: rgb(232 195 142 / 0.1);
+  --sobre-acento: #1f1406;
+}
+
+/* Fraunces: títulos con un poco menos de peso y tracking, más editoriales. */
+h1,
+h2,
+h3 {
+  font-weight: 500 !important;
+  letter-spacing: -0.02em;
+}
+
+/* =====================================================================
+   MOTIVO: constelación (solo transform y opacity)
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .kyrexis-pulso-1 {
+    animation: kyrexis-pulso-1 4.2s ease-in-out 0s infinite;
+  }
+  [data-animar="si"] .kyrexis-pulso-2 {
+    animation: kyrexis-pulso-2 4.2s ease-in-out -0.7s infinite;
+  }
+  [data-animar="si"] .kyrexis-pulso-3 {
+    animation: kyrexis-pulso-3 4.2s ease-in-out -1.4s infinite;
+  }
+  [data-animar="si"] .kyrexis-pulso-4 {
+    animation: kyrexis-pulso-4 4.2s ease-in-out -2.1s infinite;
+  }
+  [data-animar="si"] .kyrexis-pulso-5 {
+    animation: kyrexis-pulso-5 4.2s ease-in-out -2.8s infinite;
+  }
+  [data-animar="si"] .kyrexis-pulso-6 {
+    animation: kyrexis-pulso-6 4.2s ease-in-out -3.5s infinite;
+  }
+  [data-animar="si"] .kyrexis-halo {
+    animation: kyrexis-halo 3.2s ease-in-out infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-orbita {
+    animation: kyrexis-orbita 5s ease-in-out infinite alternate;
+  }
+}
+
+.kyrexis-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Sin animación los pulsos no se ven (opacity 0 en el SVG): solo queda la constelación. */
+@keyframes kyrexis-pulso-1 {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(-259.8px, -65px);
+    opacity: 0;
+  }
+}
+
+@keyframes kyrexis-pulso-2 {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(0px, -130px);
+    opacity: 0;
+  }
+}
+
+@keyframes kyrexis-pulso-3 {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(259.8px, -65px);
+    opacity: 0;
+  }
+}
+
+@keyframes kyrexis-pulso-4 {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(259.8px, 65px);
+    opacity: 0;
+  }
+}
+
+@keyframes kyrexis-pulso-5 {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(0px, 130px);
+    opacity: 0;
+  }
+}
+
+@keyframes kyrexis-pulso-6 {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(-259.8px, 65px);
+    opacity: 0;
+  }
+}
+
+@keyframes kyrexis-halo {
+  from {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes kyrexis-orbita {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Cada marca flota ±3 px a su ritmo y se ilumina por turnos (anillo, ciclo de 12 s).
+   Sin animación: constelación quieta y sin anillos. */
+.kyrexis-turno {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .kyrexis-nodo-1 {
+    animation: kyrexis-flotar-1 5.2s ease-in-out -0.9s infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-nodo-2 {
+    animation: kyrexis-flotar-2 6.1s ease-in-out -1.8s infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-nodo-3 {
+    animation: kyrexis-flotar-3 5.6s ease-in-out -2.7s infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-nodo-4 {
+    animation: kyrexis-flotar-4 6.7s ease-in-out -3.6s infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-nodo-5 {
+    animation: kyrexis-flotar-5 5.9s ease-in-out -4.5s infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-nodo-6 {
+    animation: kyrexis-flotar-6 6.4s ease-in-out -5.4s infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-nodo-1 .kyrexis-turno {
+    animation: kyrexis-turno 12s ease-in-out 0s infinite;
+  }
+  [data-animar="si"] .kyrexis-nodo-2 .kyrexis-turno {
+    animation: kyrexis-turno 12s ease-in-out 2s infinite;
+  }
+  [data-animar="si"] .kyrexis-nodo-3 .kyrexis-turno {
+    animation: kyrexis-turno 12s ease-in-out 4s infinite;
+  }
+  [data-animar="si"] .kyrexis-nodo-4 .kyrexis-turno {
+    animation: kyrexis-turno 12s ease-in-out 6s infinite;
+  }
+  [data-animar="si"] .kyrexis-nodo-5 .kyrexis-turno {
+    animation: kyrexis-turno 12s ease-in-out 8s infinite;
+  }
+  [data-animar="si"] .kyrexis-nodo-6 .kyrexis-turno {
+    animation: kyrexis-turno 12s ease-in-out 10s infinite;
+  }
+}
+@keyframes kyrexis-flotar-1 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(0px, -3px);
+  }
+}
+@keyframes kyrexis-flotar-2 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(3px, 0px);
+  }
+}
+@keyframes kyrexis-flotar-3 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(0px, 3px);
+  }
+}
+@keyframes kyrexis-flotar-4 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-3px, 0px);
+  }
+}
+@keyframes kyrexis-flotar-5 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(2px, -2px);
+  }
+}
+@keyframes kyrexis-flotar-6 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-2px, 2px);
+  }
+}
+@keyframes kyrexis-turno {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  5%,
+  13% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  17% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}

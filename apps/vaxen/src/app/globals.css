@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "@ecosistema/diseno/estilos.css";
+@source "../../../../packages/diseno/src";
+@source "../../../../packages/legal/src";
+
+/* =====================================================================
+   IDENTIDAD DE VAXEN (contrastes AA verificados sobre --fondo y --superficie-alta)
+   ===================================================================== */
+:root {
+  --fondo: #0b0807;
+  --superficie: #140f0d;
+  --superficie-alta: #1d1613;
+  --texto: #faf3ef;
+  --texto-suave: #c2b3ab;
+  --texto-tenue: #9a8a82;
+  --borde: rgb(255 220 200 / 0.09);
+  --borde-fuerte: rgb(255 220 200 / 0.18);
+  --acento: #ff8a5b;
+  --acento-suave: rgb(255 138 91 / 0.1);
+  --sobre-acento: #2a0e03;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+/* =====================================================================
+   MOTIVO (solo transform y opacity; arranca tras la carga y se pausa fuera de pantalla)
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .vaxen-paso-1 {
+    animation: vaxen-paso-1 11s ease-out -9.5s infinite;
+  }
+  [data-animar="si"] .vaxen-paso-2 {
+    animation: vaxen-paso-2 11s ease-out -9.5s infinite;
+  }
+  [data-animar="si"] .vaxen-paso-3 {
+    animation: vaxen-paso-3 11s ease-out -9.5s infinite;
+  }
+  [data-animar="si"] .vaxen-paso-4 {
+    animation: vaxen-paso-4 11s ease-out -9.5s infinite;
+  }
+  [data-animar="si"] .vaxen-paso-5 {
+    animation: vaxen-paso-5 11s ease-out -9.5s infinite;
+  }
+  [data-animar="si"] .vaxen-en-linea {
+    animation: vaxen-en-linea 1.6s ease-in-out infinite alternate;
+  }
+}
+
+/* Cada mensaje entra en su turno, todo queda a la vista y al final se reinicia.
+   Sin animación (o con movimiento reducido) se ve la conversación completa. */
+@keyframes vaxen-paso-1 {
+  0%,
+  4% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  9%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vaxen-paso-2 {
+  0%,
+  18% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  23%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vaxen-paso-3 {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  37%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vaxen-paso-4 {
+  0%,
+  46% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  51%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vaxen-paso-5 {
+  0%,
+  60% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  65%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vaxen-en-linea {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Canal alterno: Web en una vuelta (11 s), WhatsApp en la siguiente. Sin animación: WhatsApp. */
+.vaxen-canal-web {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .vaxen-canal-web {
+    animation: vaxen-canal-web 22s steps(1) -9.5s infinite;
+  }
+  [data-animar="si"] .vaxen-canal-wa {
+    animation: vaxen-canal-wa 22s steps(1) -9.5s infinite;
+  }
+}
+@keyframes vaxen-canal-web {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes vaxen-canal-wa {
+  0% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* =====================================================================
+   CAPAS: tarjetas, proceso como conversación y burbuja final
+   ===================================================================== */
+.vaxen-deco-burbuja {
+  transform-origin: bottom right;
+  transition:
+    transform 260ms var(--ease-premium) 250ms,
+    opacity 260ms ease-out 250ms;
+}
+.tarjeta-oferta:hover .vaxen-punto,
+.tarjeta-oferta:has(a:focus-visible) .vaxen-punto {
+  animation: vaxen-escribiendo 900ms ease-in-out infinite;
+}
+.vaxen-punto:nth-child(2) {
+  animation-delay: 150ms !important;
+}
+.vaxen-punto:nth-child(3) {
+  animation-delay: 300ms !important;
+}
+
+.llamada-deco {
+  margin-top: 1.75rem;
+}
+.vaxen-cierre-burbuja {
+  transform-origin: bottom left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-revelar="si"] [data-revelar]:not([data-visible]) .vaxen-deco-burbuja {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  /* Los pasos entran como mensajes, alternando de lado. */
+  html[data-revelar="si"] .paso-proceso[data-revelar]:not([data-visible]) {
+    transform: translateX(-16px);
+  }
+  html[data-revelar="si"] .paso-proceso[data-revelar]:nth-child(even):not([data-visible]) {
+    transform: translateX(16px);
+  }
+  .llamada-deco[data-visible] .vaxen-cierre-burbuja {
+    animation: vaxen-burbuja 400ms var(--ease-premium) 150ms both;
+  }
+}
+
+@keyframes vaxen-escribiendo {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes vaxen-burbuja {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@ecosistema/seo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Metadatos, sitemap, robots y datos estructurados (JSON-LD) de las 7 webs.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@ecosistema/config": "^0.0.0",
+    "@types/react": "^19.3.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@ecosistema/contenido": "*",
+    "next": "16.2.1",
+    "react": "19.2.4"
+  }
+}

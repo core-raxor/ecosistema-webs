@@ -1,0 +1,273 @@
+/*
+ * Estilos base compartidos. Cada app define su identidad con estas variables
+ * (en su globals.css) y con sus fuentes (next/font):
+ *
+ *   --fondo --superficie --superficie-alta --texto --texto-suave --texto-tenue
+ *   --borde --borde-fuerte --acento --acento-suave --sobre-acento
+ *   --fuente-titulos --fuente-texto --fuente-mono
+ *
+ * Uso en la app:
+ *   @import "tailwindcss";
+ *   @import "@ecosistema/diseno/estilos.css";
+ *   @source "../../../../packages/diseno/src";
+ */
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-alta: var(--superficie-alta);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-texto-tenue: var(--texto-tenue);
+  --color-borde: var(--borde);
+  --color-borde-fuerte: var(--borde-fuerte);
+  --color-acento: var(--acento);
+  --color-acento-suave: var(--acento-suave);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-por-definir: #ffb547;
+
+  --font-titulos: var(--fuente-titulos), ui-sans-serif, system-ui, sans-serif;
+  --font-texto: var(--fuente-texto), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--fuente-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Valores neutros por si una app olvida alguno. Todos cumplen AA sobre --fondo. */
+:root {
+  --fondo: #08090c;
+  --superficie: #0f1116;
+  --superficie-alta: #161922;
+  --texto: #f3f5f8;
+  --texto-suave: #b4bac6; /* ≈ 10:1 sobre --fondo */
+  --texto-tenue: #8a91a0; /* ≈ 6:1 sobre --fondo */
+  --borde: rgb(255 255 255 / 0.08);
+  --borde-fuerte: rgb(255 255 255 / 0.16);
+  --acento: #e8edf5;
+  --acento-suave: rgb(232 237 245 / 0.12);
+  --sobre-acento: #08090c;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: var(--font-texto);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulos);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--acento);
+    color: var(--sobre-acento);
+  }
+
+  /* Foco visible y consistente en todo lo navegable por teclado. */
+  :focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Vidrio oscuro: SOLO para lo que flota sobre algo con profundidad. Fondo bastante opaco
+     para mantener ≥ 4,5:1 aunque detrás pase algo claro. */
+  .vidrio {
+    background: color-mix(in oklab, var(--fondo) 80%, transparent);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--borde);
+  }
+
+  /* Texto solo para lectores de pantalla. */
+  .solo-lector {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .saltar-al-contenido {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    background: var(--acento);
+    color: var(--sobre-acento);
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+  }
+  .saltar-al-contenido:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================================
+   ANIMACIONES POR CAPA (comunes a las 7 webs)
+   Solo transform/translate/scale y opacity. Los estados ocultos solo existen sin
+   movimiento reducido y con JavaScript activo (ActivarAnimaciones pone los atributos).
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Entradas escalonadas: tarjetas, pasos, preguntas y botones de cierre. */
+  [data-revelar] {
+    transition:
+      opacity 500ms var(--ease-premium),
+      transform 500ms var(--ease-premium);
+    transition-delay: calc(var(--orden, 0) * 70ms);
+  }
+  html[data-revelar="si"] [data-revelar]:not([data-visible]) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  /* Barra: el fondo de vidrio se desvanece arriba del todo y vuelve al bajar 48 px. */
+  .nav-fondo {
+    transition: opacity 240ms var(--ease-premium);
+  }
+  html[data-desplazado="no"] .nav-fondo {
+    opacity: 0;
+  }
+
+  /* Menú móvil: el panel baja y los enlaces aparecen cada 40 ms. */
+  .menu-movil:not([hidden]) {
+    animation: entrar-arriba 280ms var(--ease-premium) both;
+  }
+  .menu-movil:not([hidden]) .menu-enlace {
+    animation: entrar-arriba 280ms var(--ease-premium) both;
+    animation-delay: calc(var(--orden, 0) * 40ms);
+  }
+
+  /* Preguntas frecuentes: la respuesta entra; la altura cambia al instante. */
+  .preguntas details[open] .respuesta {
+    animation: entrar-arriba 200ms var(--ease-premium) both;
+  }
+
+  /* Formulario: error junto al campo, campo con error que se sacude, éxito que entra. */
+  .error-campo,
+  .error-formulario {
+    animation: aparecer 200ms ease-out both;
+  }
+  [aria-invalid="true"] {
+    animation: sacudir 240ms ease-in-out;
+  }
+  .formulario-exito {
+    animation: entrar-abajo 400ms var(--ease-premium) both;
+  }
+  .puntos-enviando > span {
+    animation: latir 900ms ease-in-out infinite;
+  }
+  .puntos-enviando > span:nth-child(2) {
+    animation-delay: 150ms;
+  }
+  .puntos-enviando > span:nth-child(3) {
+    animation-delay: 300ms;
+  }
+
+  /* Microinteracciones: la flecha del botón avanza; subrayado que crece en la navegación. */
+  .boton > svg:last-child {
+    transition: translate 160ms var(--ease-premium);
+  }
+  .boton:hover > svg:last-child {
+    translate: 2px 0;
+  }
+  .enlace-nav::after {
+    content: "";
+    position: absolute;
+    inset-inline: 1rem;
+    bottom: 0.35rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 160ms var(--ease-premium);
+  }
+  .enlace-nav:hover::after,
+  .enlace-nav:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes entrar-arriba {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes entrar-abajo {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes sacudir {
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes latir {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Movimiento reducido: todo queda en su fotograma final. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

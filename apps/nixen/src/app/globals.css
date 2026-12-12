@@ -1,0 +1,306 @@
+@import "tailwindcss";
+@import "@ecosistema/diseno/estilos.css";
+@source "../../../../packages/diseno/src";
+@source "../../../../packages/legal/src";
+
+/* =====================================================================
+   IDENTIDAD DE NIXEN (contrastes AA verificados sobre --fondo y --superficie-alta)
+   ===================================================================== */
+:root {
+  --fondo: #07060c;
+  --superficie: #0e0c17;
+  --superficie-alta: #161325;
+  --texto: #f2f0fa;
+  --texto-suave: #b3aec8;
+  --texto-tenue: #8b85a3;
+  --borde: rgb(200 190 255 / 0.09);
+  --borde-fuerte: rgb(200 190 255 / 0.18);
+  --acento: #a78bfa;
+  --acento-suave: rgb(167 139 250 / 0.1);
+  --sobre-acento: #12082a;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.005em;
+}
+
+/* =====================================================================
+   MOTIVO: oficina en pixel art (solo transform y opacity; steps() para el aire pixel)
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .nixen-agente-1 {
+    animation: nixen-agente-1 7s infinite;
+  }
+  [data-animar="si"] .nixen-agente-2 {
+    animation: nixen-agente-2 8.5s infinite;
+  }
+  [data-animar="si"] .nixen-agente-3 {
+    animation: nixen-agente-3 9s infinite;
+  }
+  [data-animar="si"] .nixen-agente-4 {
+    animation: nixen-agente-4 6.5s infinite;
+  }
+  [data-animar="si"] .nixen-luz,
+  [data-animar="si"] .nixen-pantalla {
+    animation: nixen-parpadeo 1.6s steps(2) infinite;
+  }
+  [data-animar="si"] .nixen-tope {
+    animation: nixen-tope 12s steps(1) -6s infinite;
+  }
+  [data-animar="si"] .nixen-linea-1 {
+    animation: nixen-linea-1 10s ease-out -5.5s infinite;
+  }
+  [data-animar="si"] .nixen-linea-2 {
+    animation: nixen-linea-2 10s ease-out -5.5s infinite;
+  }
+  [data-animar="si"] .nixen-linea-3 {
+    animation: nixen-linea-3 10s ease-out -5.5s infinite;
+  }
+  [data-animar="si"] .nixen-linea-4 {
+    animation: nixen-linea-4 10s ease-out -5.5s infinite;
+  }
+}
+
+/* Cada agente: quieto en su escritorio, va a saltos al archivo, espera y vuelve. */
+@keyframes nixen-agente-1 {
+  0%,
+  12% {
+    transform: translate(0, 0);
+    animation-timing-function: steps(8, end);
+  }
+  42%,
+  56% {
+    transform: translate(86px, 32px);
+    animation-timing-function: steps(8, end);
+  }
+  86%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes nixen-agente-2 {
+  0%,
+  12% {
+    transform: translate(0, 0);
+    animation-timing-function: steps(8, end);
+  }
+  42%,
+  56% {
+    transform: translate(-86px, 32px);
+    animation-timing-function: steps(8, end);
+  }
+  86%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes nixen-agente-3 {
+  0%,
+  12% {
+    transform: translate(0, 0);
+    animation-timing-function: steps(8, end);
+  }
+  42%,
+  56% {
+    transform: translate(86px, -8px);
+    animation-timing-function: steps(8, end);
+  }
+  86%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes nixen-agente-4 {
+  0%,
+  12% {
+    transform: translate(0, 0);
+    animation-timing-function: steps(8, end);
+  }
+  42%,
+  56% {
+    transform: translate(-86px, -8px);
+    animation-timing-function: steps(8, end);
+  }
+  86%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes nixen-parpadeo {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* El tope avanza a saltos hasta el 40 % y se detiene (nunca lo supera). */
+@keyframes nixen-tope {
+  0% {
+    transform: scaleX(0.05);
+  }
+  15% {
+    transform: scaleX(0.12);
+  }
+  30% {
+    transform: scaleX(0.2);
+  }
+  45% {
+    transform: scaleX(0.28);
+  }
+  60%,
+  100% {
+    transform: scaleX(0.4);
+  }
+}
+
+/* Una línea nueva en el registro cada 2,5 s; arranca a mitad de ciclo (tres líneas ya
+   visibles) para no mostrar el panel vacío. Sin animación se ven las cuatro. */
+@keyframes nixen-linea-1 {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  4%,
+  94% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nixen-linea-2 {
+  0%,
+  25% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  29%,
+  94% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nixen-linea-3 {
+  0%,
+  50% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  54%,
+  94% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nixen-linea-4 {
+  0%,
+  75% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  79%,
+  94% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================================
+   CAPAS: tarjetas, proceso como registro y agente en la llamada final
+   ===================================================================== */
+.nixen-deco-agente,
+.nixen-cierre-agente {
+  display: block;
+  image-rendering: pixelated;
+}
+.nixen-deco-agente {
+  transition: transform 300ms steps(3, end) 200ms;
+}
+.tarjeta-oferta:hover .nixen-deco-agente,
+.tarjeta-oferta:has(a:focus-visible) .nixen-deco-agente {
+  transform: translateX(-6px);
+}
+
+/* Pasos como entradas de registro: el estado pasa de "pendiente" a "hecho". */
+.paso-proceso {
+  position: relative;
+}
+.paso-proceso::before,
+.paso-proceso::after {
+  position: absolute;
+  top: 1.75rem;
+  right: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: opacity 300ms ease-out 350ms;
+}
+.paso-proceso::before {
+  content: "pendiente" / "";
+  color: var(--texto-tenue);
+  opacity: 0;
+}
+.paso-proceso::after {
+  content: "✓ hecho" / "";
+  color: var(--acento);
+}
+.paso-numero::before {
+  content: "> ";
+}
+
+/* Agente de la llamada final: junto a los botones. */
+.llamada-deco {
+  display: none;
+}
+@media (min-width: 640px) {
+  .llamada-deco {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+    margin-bottom: -1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-revelar="si"] [data-revelar]:not([data-visible]) .nixen-deco-agente {
+    transform: translateX(-14px);
+  }
+  html[data-revelar="si"] .paso-proceso[data-revelar]:not([data-visible])::before {
+    opacity: 1;
+  }
+  html[data-revelar="si"] .paso-proceso[data-revelar]:not([data-visible])::after {
+    opacity: 0;
+  }
+  .llamada-deco[data-visible] .nixen-cierre-agente {
+    animation: nixen-caminar 1.2s steps(8, end) both;
+  }
+}
+
+@keyframes nixen-caminar {
+  from {
+    transform: translateX(-120px);
+  }
+}
