@@ -1,39 +1,21 @@
 /**
- * Motivo visual de Nixen: una oficina isométrica con un agente por departamento.
- * Cada agente se mueve dentro de su sala, su luz de estado late y entre salas viajan
- * tareas. Al lado, el registro de acciones y el tope de gasto de cada uno: lo que vende Nixen.
+ * Motivo visual de Nixen: una oficina en pixel art vista desde arriba. Cuatro agentes,
+ * uno por departamento, van a saltos de su escritorio al archivo y vuelven; cada vez que
+ * terminan, el registro suma una línea, y el tope de gasto diario avanza y se detiene.
  *
- * SVG plano + CSS (solo transform y opacity). Decorativo: aria-hidden.
- * Las cifras y acciones son ilustrativas y lo dicen ("Datos de ejemplo").
+ * SVG plano (crispEdges) + CSS: solo transform y opacity, con steps() para el aire pixel.
+ * Decorativo: aria-hidden. Todo lo que muestra es de ejemplo y lo dice.
+ * Sin robots con ojos rojos ni rostros metálicos: figuras abstractas.
  */
 
 import { ContenedorMotivo } from "@ecosistema/diseno";
+import { AgentePixel } from "./AgentePixel";
 
-/** Proyección isométrica: (x, y) en unidades de suelo → punto en pantalla. */
-const ESCALA = 34;
-const COS = 0.866;
-function iso(x: number, y: number): [number, number] {
-  return [400 + (x - y) * COS * ESCALA, 30 + (x + y) * 0.5 * ESCALA];
-}
-function puntos(...p: [number, number][]) {
-  return p
-    .map(([x, y]) =>
-      iso(x, y)
-        .map((n) => n.toFixed(1))
-        .join(","),
-    )
-    .join(" ");
-}
-
-const LADO = 4;
-const PASO = 4.8;
-const MURO = 26;
-
-const SALAS = [
-  { nombre: "Ventas", x: 0, y: 0, ruta: "nixen-ruta-x", d: "0s" },
-  { nombre: "Finanzas", x: PASO, y: 0, ruta: "nixen-ruta-y", d: "-1.6s" },
-  { nombre: "Clientes", x: 0, y: PASO, ruta: "nixen-ruta-y", d: "-3.1s" },
-  { nombre: "Operaciones", x: PASO, y: PASO, ruta: "nixen-ruta-x", d: "-4.4s" },
+const ESCRITORIOS = [
+  { sala: "Ventas", x: 25, y: 26, casa: [46, 47], etiqueta: "arriba" },
+  { sala: "Finanzas", x: 245, y: 26, casa: [266, 47], etiqueta: "arriba" },
+  { sala: "Clientes", x: 25, y: 138, casa: [46, 115], etiqueta: "abajo" },
+  { sala: "Operaciones", x: 245, y: 138, casa: [266, 115], etiqueta: "abajo" },
 ] as const;
 
 const REGISTRO = [
@@ -43,144 +25,108 @@ const REGISTRO = [
   { hora: "09:40", sala: "Operaciones", accion: "reprogramó 1 envío" },
 ];
 
-const GASTO = [
-  { sala: "Ventas", uso: 0.62 },
-  { sala: "Finanzas", uso: 0.38 },
-  { sala: "Clientes", uso: 0.71 },
-  { sala: "Operaciones", uso: 0.24 },
-];
-
-function Sala({ nombre, x, y, ruta, d }: (typeof SALAS)[number]) {
-  const [fx, fy] = iso(x, y);
-  const [ax, ay] = iso(x + 1.2, y + 1.2);
-  const [mx, my] = iso(x + LADO, y);
-  const [lx, ly] = iso(x, y + LADO);
-  return (
-    <g>
-      {/* Suelo */}
-      <polygon
-        points={puntos([x, y], [x + LADO, y], [x + LADO, y + LADO], [x, y + LADO])}
-        className="fill-superficie stroke-borde-fuerte"
-        strokeWidth="1"
-      />
-      {/* Muros del fondo (solo contorno) */}
-      <polyline
-        points={`${lx.toFixed(1)},${ly.toFixed(1)} ${lx.toFixed(1)},${(ly - MURO).toFixed(1)} ${fx.toFixed(1)},${(fy - MURO).toFixed(1)} ${mx.toFixed(1)},${(my - MURO).toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`}
-        fill="none"
-        className="stroke-borde-fuerte"
-        strokeWidth="1"
-      />
-      <line
-        x1={fx}
-        y1={fy}
-        x2={fx}
-        y2={fy - MURO}
-        className="stroke-borde-fuerte"
-        strokeWidth="1"
-      />
-      {/* Escritorio */}
-      <polygon
-        points={puntos(
-          [x + 2.3, y + 0.5],
-          [x + 3.5, y + 0.5],
-          [x + 3.5, y + 1.3],
-          [x + 2.3, y + 1.3],
-        )}
-        className="fill-superficie-alta stroke-borde-fuerte"
-        strokeWidth="1"
-      />
-      {/* Luz de estado sobre el muro */}
-      <circle
-        cx={fx}
-        cy={fy - MURO - 6}
-        r="3"
-        className="nixen-luz fill-acento"
-        style={{ animationDelay: d }}
-      />
-      <text
-        x={fx}
-        y={fy - MURO - 16}
-        textAnchor="middle"
-        className="fill-texto-tenue font-mono text-[11px] tracking-[0.12em] uppercase"
-      >
-        {nombre}
-      </text>
-      {/* Agente */}
-      <g className={`nixen-agente ${ruta}`} style={{ animationDelay: d }}>
-        <circle
-          cx={ax}
-          cy={ay - 8}
-          r="11"
-          className="nixen-aura fill-none stroke-acento"
-          strokeWidth="1"
-          style={{ animationDelay: d }}
-        />
-        <ellipse cx={ax} cy={ay} rx="7" ry="3.5" className="fill-acento/25" />
-        <circle cx={ax} cy={ay - 8} r="5.5" className="fill-acento" />
-      </g>
-    </g>
-  );
-}
-
 export function Motivo() {
-  const [p1x, p1y] = iso(2, 2);
-  const [p2x, p2y] = iso(2 + PASO, 2);
-  const [p3x, p3y] = iso(2, 2 + PASO);
   return (
     <ContenedorMotivo className="pointer-events-none absolute inset-0 overflow-hidden select-none">
       <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_70%_75%,rgb(167_139_250/0.12),transparent_70%)]" />
 
-      {/* Oficina */}
-      <div className="absolute inset-x-2 inset-y-4 lg:inset-x-auto lg:top-auto lg:right-[4%] lg:bottom-[4%] lg:h-[38svh] lg:w-[min(46rem,50%)]">
-        <svg viewBox="0 -40 800 380" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
-          {/* Tareas que viajan entre salas */}
-          <g className="stroke-acento/30" strokeWidth="1" strokeDasharray="3 5">
-            <line x1={p1x} y1={p1y} x2={p2x} y2={p2y} />
-            <line x1={p1x} y1={p1y} x2={p3x} y2={p3y} />
+      {/* Oficina vista desde arriba */}
+      <div className="absolute inset-x-3 inset-y-6 flex items-center lg:inset-x-auto lg:top-auto lg:right-[4%] lg:bottom-[5%] lg:h-[36svh] lg:w-[min(44rem,50%)]">
+        <svg
+          viewBox="0 0 320 180"
+          shapeRendering="crispEdges"
+          preserveAspectRatio="xMidYMid meet"
+          className="h-full w-full"
+        >
+          <defs>
+            <pattern id="nixen-baldosa" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M10 0H0V10" fill="none" className="stroke-borde" strokeWidth="1" />
+            </pattern>
+          </defs>
+          <rect x="4" y="4" width="312" height="172" className="fill-superficie" />
+          <rect x="4" y="4" width="312" height="172" fill="url(#nixen-baldosa)" />
+          <rect
+            x="4"
+            y="4"
+            width="312"
+            height="172"
+            fill="none"
+            className="stroke-borde-fuerte"
+            strokeWidth="2"
+          />
+
+          {/* Archivo al centro: a donde van los agentes */}
+          <g>
+            <rect x="148" y="66" width="24" height="44" className="fill-superficie-alta" />
+            {[74, 86, 98].map((y) => (
+              <rect key={y} x="152" y={y} width="16" height="2" className="fill-borde-fuerte" />
+            ))}
+            <rect x="158" y="70" width="4" height="2" className="nixen-luz fill-acento" />
+            <text
+              x="160"
+              y="122"
+              textAnchor="middle"
+              className="fill-texto-tenue font-mono text-[7px] tracking-[0.1em] uppercase"
+            >
+              Archivo
+            </text>
           </g>
-          {SALAS.map((s) => (
-            <Sala key={s.nombre} {...s} />
+
+          {/* Escritorios */}
+          {ESCRITORIOS.map((e) => (
+            <g key={e.sala}>
+              <rect x={e.x} y={e.y} width="50" height="14" className="fill-superficie-alta" />
+              <rect x={e.x + 4} y={e.y + 3} width="12" height="8" className="fill-borde-fuerte" />
+              <rect
+                x={e.x + 6}
+                y={e.y + 5}
+                width="8"
+                height="4"
+                className="nixen-pantalla fill-acento"
+              />
+              <text
+                x={e.x + 25}
+                y={e.etiqueta === "arriba" ? e.y - 6 : e.y + 26}
+                textAnchor="middle"
+                className="fill-texto-suave font-mono text-[7px] tracking-[0.1em] uppercase"
+              >
+                {e.sala}
+              </text>
+            </g>
           ))}
-          <circle cx={p1x} cy={p1y} r="3" className="nixen-tarea-x fill-acento" />
-          <circle cx={p1x} cy={p1y} r="3" className="nixen-tarea-y fill-acento" />
+
+          {/* Agentes: cada uno con su recorrido escritorio ↔ archivo */}
+          {ESCRITORIOS.map((e, i) => (
+            <g key={`a-${e.sala}`} className={`nixen-agente nixen-agente-${i + 1}`}>
+              <AgentePixel x={e.casa[0] - 4} y={e.casa[1] - 5} />
+            </g>
+          ))}
         </svg>
       </div>
 
-      {/* Registro y tope de gasto (solo pantallas grandes, en la franja libre bajo el texto) */}
-      <div className="absolute bottom-[5%] left-[max(1.5rem,calc((100vw-72rem)/2))] hidden w-[21rem] rounded-lg border border-borde-fuerte bg-superficie/95 p-4 lg:block">
-        <p className="font-mono text-[10px] tracking-[0.18em] text-texto-tenue uppercase">
-          Registro · hoy
-        </p>
-        <ul className="mt-2 space-y-1.5 font-mono text-[11px]">
+      {/* Registro y tope diario (pantallas grandes, en la franja libre bajo el texto) */}
+      <div className="absolute bottom-[5%] left-[max(1.5rem,calc((100vw-72rem)/2))] hidden w-[21rem] rounded-lg border border-borde-fuerte bg-superficie/95 p-4 font-mono lg:block">
+        <p className="text-[10px] tracking-[0.18em] text-texto-tenue uppercase">Registro · hoy</p>
+        <ul className="mt-2 space-y-1.5 text-[11px]">
           {REGISTRO.map((r, i) => (
-            <li
-              key={r.hora}
-              className="nixen-linea flex gap-2"
-              style={{ animationDelay: `${i * 1.5}s` }}
-            >
+            <li key={r.hora} className={`nixen-linea nixen-linea-${i + 1} flex gap-2`}>
               <span className="text-texto-tenue">{r.hora}</span>
               <span className="text-acento">{r.sala}</span>
               <span className="text-texto-suave">{r.accion}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-4 font-mono text-[10px] tracking-[0.18em] text-texto-tenue uppercase">
-          Tope de gasto
-        </p>
-        <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2">
-          {GASTO.map((g, i) => (
-            <li key={g.sala}>
-              <p className="font-mono text-[10px] text-texto-suave">{g.sala}</p>
-              <div className="mt-1 h-1 overflow-hidden rounded-full bg-superficie-alta">
-                <div
-                  className="nixen-gasto h-full origin-left rounded-full bg-acento"
-                  style={{ transform: `scaleX(${g.uso})`, animationDelay: `${-i * 1.3}s` }}
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 font-mono text-[10px] tracking-[0.18em] text-texto-tenue uppercase">
+        <div className="mt-4 flex items-baseline justify-between">
+          <p className="text-[10px] tracking-[0.18em] text-texto-tenue uppercase">Tope diario</p>
+          <p className="text-[10px] text-texto-suave">40 % usado</p>
+        </div>
+        <div className="mt-1.5 h-1.5 overflow-hidden bg-superficie-alta">
+          <div
+            className="nixen-tope h-full origin-left bg-acento"
+            style={{ transform: "scaleX(0.4)" }}
+          />
+        </div>
+        <p className="mt-4 text-[10px] tracking-[0.18em] text-texto-tenue uppercase">
           Datos de ejemplo
         </p>
       </div>

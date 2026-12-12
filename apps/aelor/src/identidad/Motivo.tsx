@@ -1,7 +1,8 @@
 /**
  * Motivo visual de Aelor: un plano técnico donde una app se arma por módulos.
  * Retícula de plano de fondo, un teléfono con cotas y módulos que encajan en su lugar,
- * y la lista de módulos de la app: algo hecho a la medida, pieza por pieza.
+ * y la lista de módulos de la app, que se marca al mismo tiempo que cada módulo encaja. Con
+ * los tres módulos listos aparece la etiqueta "v1": algo hecho a la medida, pieza por pieza.
  *
  * Solo HTML y CSS (solo transform y opacity). Decorativo: aria-hidden.
  * La interfaz es ilustrativa y lo dice ("Interfaz de ejemplo").
@@ -15,7 +16,14 @@ const MODULOS = [
   { titulo: "Inventario bajo", dato: "5 productos" },
 ];
 
-const PIEZAS = ["Inicio", "Pedidos", "Agenda", "Inventario", "Reportes"];
+/** Estado de cada pieza: lista, sincronizada con un módulo del teléfono, o pendiente. */
+const PIEZAS: { nombre: string; modulo?: number; pendiente?: boolean }[] = [
+  { nombre: "Inicio" },
+  { nombre: "Pedidos", modulo: 1 },
+  { nombre: "Agenda", modulo: 2 },
+  { nombre: "Inventario", modulo: 3 },
+  { nombre: "Reportes", pendiente: true },
+];
 
 export function Motivo() {
   return (
@@ -27,13 +35,18 @@ export function Motivo() {
         {/* Lista de módulos (pantallas medianas en adelante) */}
         <ul className="hidden space-y-2 font-mono text-[11px] sm:block">
           <li className="mb-3 text-[10px] tracking-[0.16em] text-texto-tenue uppercase">Módulos</li>
-          {PIEZAS.map((p, i) => (
-            <li key={p} className="flex items-center gap-2 text-texto-suave">
-              <span
-                className={`size-2 rounded-sm ${i < 3 ? "bg-acento" : "aelor-pendiente border border-acento"}`}
-                style={{ animationDelay: `${i * 0.4}s` }}
-              />
-              {p}
+          {PIEZAS.map((p) => (
+            <li key={p.nombre} className="flex items-center gap-2 text-texto-suave">
+              {p.pendiente ? (
+                <span className="aelor-pendiente size-2 rounded-sm border border-acento" />
+              ) : (
+                <span className="relative size-2 rounded-sm border border-acento">
+                  <span
+                    className={`absolute -inset-px rounded-sm bg-acento ${p.modulo ? `aelor-pieza-${p.modulo}` : ""}`}
+                  />
+                </span>
+              )}
+              {p.nombre}
             </li>
           ))}
         </ul>
@@ -42,7 +55,12 @@ export function Motivo() {
         <div className="relative h-full max-h-72 py-1 pr-8">
           <div className="relative aspect-[9/18.5] h-full rounded-[1.6rem] border border-borde-fuerte bg-superficie p-2.5">
             <div className="mx-auto h-1 w-10 rounded-full bg-superficie-alta" />
-            <p className="mt-3 px-1 font-titulos text-sm text-texto">Inicio</p>
+            <div className="mt-3 flex items-center justify-between px-1">
+              <p className="font-titulos text-sm text-texto">Inicio</p>
+              <span className="aelor-version rounded-full bg-acento px-1.5 font-mono text-[9px] leading-4 font-semibold text-sobre-acento">
+                v1
+              </span>
+            </div>
             <ul className="mt-2 space-y-1.5">
               {MODULOS.map((m, i) => (
                 <li

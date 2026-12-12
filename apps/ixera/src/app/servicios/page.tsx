@@ -1,5 +1,6 @@
 import { CabeceraPagina, ListadoOfertas } from "@ecosistema/diseno";
 import { metadatosDePagina } from "@ecosistema/seo";
+import { DecoTarjeta } from "@/identidad/Capas";
 import { MARCA, conBorradores, contenido, servicios } from "@/sitio";
 
 const { titulo, descripcion } = contenido.secciones.servicios;
@@ -19,6 +20,7 @@ export default function Servicios() {
         rutaBase="/servicios"
         marca={MARCA}
         mostrarPendientes={conBorradores}
+        decoracion={<DecoTarjeta />}
       />
     </>
   );

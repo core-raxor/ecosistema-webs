@@ -150,3 +150,95 @@ h3 {
     opacity: 1;
   }
 }
+
+/* Canal alterno: Web en una vuelta (11 s), WhatsApp en la siguiente. Sin animación: WhatsApp. */
+.vaxen-canal-web {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .vaxen-canal-web {
+    animation: vaxen-canal-web 22s steps(1) -9.5s infinite;
+  }
+  [data-animar="si"] .vaxen-canal-wa {
+    animation: vaxen-canal-wa 22s steps(1) -9.5s infinite;
+  }
+}
+@keyframes vaxen-canal-web {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes vaxen-canal-wa {
+  0% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* =====================================================================
+   CAPAS: tarjetas, proceso como conversación y burbuja final
+   ===================================================================== */
+.vaxen-deco-burbuja {
+  transform-origin: bottom right;
+  transition:
+    transform 260ms var(--ease-premium) 250ms,
+    opacity 260ms ease-out 250ms;
+}
+.tarjeta-oferta:hover .vaxen-punto,
+.tarjeta-oferta:has(a:focus-visible) .vaxen-punto {
+  animation: vaxen-escribiendo 900ms ease-in-out infinite;
+}
+.vaxen-punto:nth-child(2) {
+  animation-delay: 150ms !important;
+}
+.vaxen-punto:nth-child(3) {
+  animation-delay: 300ms !important;
+}
+
+.llamada-deco {
+  margin-top: 1.75rem;
+}
+.vaxen-cierre-burbuja {
+  transform-origin: bottom left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-revelar="si"] [data-revelar]:not([data-visible]) .vaxen-deco-burbuja {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  /* Los pasos entran como mensajes, alternando de lado. */
+  html[data-revelar="si"] .paso-proceso[data-revelar]:not([data-visible]) {
+    transform: translateX(-16px);
+  }
+  html[data-revelar="si"] .paso-proceso[data-revelar]:nth-child(even):not([data-visible]) {
+    transform: translateX(16px);
+  }
+  .llamada-deco[data-visible] .vaxen-cierre-burbuja {
+    animation: vaxen-burbuja 400ms var(--ease-premium) 150ms both;
+  }
+}
+
+@keyframes vaxen-escribiendo {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes vaxen-burbuja {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+}

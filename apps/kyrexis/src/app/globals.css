@@ -180,3 +180,113 @@ h3 {
     opacity: 1;
   }
 }
+
+/* Cada marca flota ±3 px a su ritmo y se ilumina por turnos (anillo, ciclo de 12 s).
+   Sin animación: constelación quieta y sin anillos. */
+.kyrexis-turno {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .kyrexis-nodo-1 {
+    animation: kyrexis-flotar-1 5.2s ease-in-out -0.9s infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-nodo-2 {
+    animation: kyrexis-flotar-2 6.1s ease-in-out -1.8s infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-nodo-3 {
+    animation: kyrexis-flotar-3 5.6s ease-in-out -2.7s infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-nodo-4 {
+    animation: kyrexis-flotar-4 6.7s ease-in-out -3.6s infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-nodo-5 {
+    animation: kyrexis-flotar-5 5.9s ease-in-out -4.5s infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-nodo-6 {
+    animation: kyrexis-flotar-6 6.4s ease-in-out -5.4s infinite alternate;
+  }
+  [data-animar="si"] .kyrexis-nodo-1 .kyrexis-turno {
+    animation: kyrexis-turno 12s ease-in-out 0s infinite;
+  }
+  [data-animar="si"] .kyrexis-nodo-2 .kyrexis-turno {
+    animation: kyrexis-turno 12s ease-in-out 2s infinite;
+  }
+  [data-animar="si"] .kyrexis-nodo-3 .kyrexis-turno {
+    animation: kyrexis-turno 12s ease-in-out 4s infinite;
+  }
+  [data-animar="si"] .kyrexis-nodo-4 .kyrexis-turno {
+    animation: kyrexis-turno 12s ease-in-out 6s infinite;
+  }
+  [data-animar="si"] .kyrexis-nodo-5 .kyrexis-turno {
+    animation: kyrexis-turno 12s ease-in-out 8s infinite;
+  }
+  [data-animar="si"] .kyrexis-nodo-6 .kyrexis-turno {
+    animation: kyrexis-turno 12s ease-in-out 10s infinite;
+  }
+}
+@keyframes kyrexis-flotar-1 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(0px, -3px);
+  }
+}
+@keyframes kyrexis-flotar-2 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(3px, 0px);
+  }
+}
+@keyframes kyrexis-flotar-3 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(0px, 3px);
+  }
+}
+@keyframes kyrexis-flotar-4 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-3px, 0px);
+  }
+}
+@keyframes kyrexis-flotar-5 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(2px, -2px);
+  }
+}
+@keyframes kyrexis-flotar-6 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-2px, 2px);
+  }
+}
+@keyframes kyrexis-turno {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  5%,
+  13% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  17% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}

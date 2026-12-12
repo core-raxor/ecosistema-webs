@@ -86,3 +86,156 @@ h1 {
     transform: translateX(3px);
   }
 }
+
+/* Ciclo boceto → resultado (12 s). Sin animación: se ve el boceto completo y sin "Vista final". */
+.raxor-final {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .raxor-boceto {
+    animation: raxor-boceto 12s ease-in-out infinite;
+  }
+  [data-animar="si"] .raxor-final {
+    animation: raxor-final 12s ease-in-out infinite;
+  }
+}
+@keyframes raxor-boceto {
+  0%,
+  72%,
+  100% {
+    opacity: 1;
+  }
+  78%,
+  92% {
+    opacity: 0;
+  }
+}
+@keyframes raxor-final {
+  0%,
+  74%,
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  80%,
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================================
+   CAPAS: marcas de corte en tarjetas, números seleccionados y marco sobre la acción final
+   ===================================================================== */
+.tarjeta-deco {
+  inset: 0;
+}
+.raxor-corte {
+  position: absolute;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-color: var(--acento);
+  opacity: 0;
+  transition:
+    opacity 250ms ease,
+    transform 300ms var(--ease-premium);
+}
+.raxor-corte-si {
+  top: 0.6rem;
+  left: 0.6rem;
+  border-top: 1px solid;
+  border-left: 1px solid;
+  transform: translate(-4px, -4px);
+}
+.raxor-corte-sd {
+  top: 0.6rem;
+  right: 0.6rem;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform: translate(4px, -4px);
+}
+.raxor-corte-ii {
+  bottom: 0.6rem;
+  left: 0.6rem;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+  transform: translate(-4px, 4px);
+}
+.raxor-corte-id {
+  right: 0.6rem;
+  bottom: 0.6rem;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+  transform: translate(4px, 4px);
+}
+/* Cota: línea con topes a lo ancho del borde superior. */
+.raxor-cota {
+  position: absolute;
+  top: 0.95rem;
+  left: 2rem;
+  right: 2rem;
+  height: 7px;
+  border-inline: 1px solid var(--acento);
+  background: linear-gradient(var(--acento), var(--acento)) center / 100% 1px no-repeat;
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition:
+    opacity 250ms ease,
+    transform 400ms var(--ease-premium);
+}
+.tarjeta-oferta:hover .raxor-corte,
+.tarjeta-oferta:focus-within .raxor-corte {
+  opacity: 1;
+  transform: none;
+}
+.tarjeta-oferta:hover .raxor-cota,
+.tarjeta-oferta:focus-within .raxor-cota {
+  opacity: 0.7;
+  transform: none;
+}
+
+/* Número de paso dentro de una caja de selección. */
+.paso-numero {
+  position: relative;
+  padding-inline: 0.35rem;
+}
+.paso-numero::before {
+  content: "";
+  position: absolute;
+  inset: -0.2rem -0.15rem;
+  border: 1px solid var(--acento);
+  transition:
+    opacity 300ms ease 200ms,
+    transform 400ms var(--ease-premium) 200ms;
+}
+
+/* Marco de selección alrededor del botón principal de la llamada final. */
+.llamada-acciones .boton:first-child {
+  position: relative;
+}
+.llamada-acciones .boton:first-child::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px solid var(--acento);
+  border-radius: 999px;
+  opacity: 0.6;
+  pointer-events: none;
+  transition:
+    opacity 400ms ease 250ms,
+    transform 500ms var(--ease-premium) 250ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-revelar="si"] .paso-proceso[data-revelar]:not([data-visible]) .paso-numero::before {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  html[data-revelar="si"]
+    .llamada-acciones[data-revelar]:not([data-visible])
+    .boton:first-child::before {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}

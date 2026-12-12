@@ -104,11 +104,13 @@ export function ListadoOfertas({
   rutaBase,
   marca,
   mostrarPendientes,
+  decoracion,
 }: {
   ofertas: readonly Oferta[];
   rutaBase: string;
   marca: Marca;
   mostrarPendientes: boolean;
+  decoracion?: ReactNode;
 }) {
   return (
     <Contenedor className="pb-24">
@@ -118,6 +120,7 @@ export function ListadoOfertas({
           rutaBase={rutaBase}
           mostrarPendientes={mostrarPendientes}
           nivelTitulo={2}
+          decoracion={decoracion}
         />
       ) : (
         <div className="rounded-3xl border border-dashed border-borde-fuerte p-10 text-center">

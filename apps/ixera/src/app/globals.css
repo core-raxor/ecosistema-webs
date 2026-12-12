@@ -48,8 +48,29 @@ h1 {
   [data-animar="si"] .ixera-barra {
     animation: ixera-latido 1.4s ease-in-out infinite alternate;
   }
-  [data-animar="si"] .ixera-lectura {
-    animation: ixera-flotar 7s ease-in-out infinite;
+  [data-animar="si"] .ixera-lectura-1 {
+    animation:
+      ixera-flotar 7s ease-in-out infinite,
+      ixera-lectura-1 12s ease-out infinite;
+  }
+  [data-animar="si"] .ixera-lectura-2 {
+    animation:
+      ixera-flotar 7s ease-in-out -2.3s infinite,
+      ixera-lectura-2 12s ease-out infinite;
+  }
+  [data-animar="si"] .ixera-lectura-3 {
+    animation:
+      ixera-flotar 7s ease-in-out -4.6s infinite,
+      ixera-lectura-3 12s ease-out infinite;
+  }
+  [data-animar="si"] .ixera-pregunta-1 {
+    animation: ixera-pregunta-1 12s linear infinite;
+  }
+  [data-animar="si"] .ixera-pregunta-2 {
+    animation: ixera-pregunta-2 12s linear infinite;
+  }
+  [data-animar="si"] .ixera-pregunta-3 {
+    animation: ixera-pregunta-3 12s linear infinite;
   }
   [data-animar="si"] .ixera-cursor {
     animation: ixera-parpadeo 1.1s steps(1) infinite;
@@ -88,16 +109,251 @@ h1 {
   0%,
   100% {
     transform: translateY(0);
-    opacity: 1;
   }
   50% {
     transform: translateY(-8px);
-    opacity: 0.82;
   }
 }
 
 @keyframes ixera-parpadeo {
   50% {
     opacity: 0;
+  }
+}
+
+/* Sin animación se ve la primera pregunta y las tres lecturas. */
+.ixera-pregunta-2,
+.ixera-pregunta-3 {
+  opacity: 0;
+}
+
+/* Pregunta i: visible en su tercio del ciclo. */
+@keyframes ixera-pregunta-1 {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  33%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ixera-pregunta-2 {
+  0%,
+  33% {
+    opacity: 0;
+  }
+  36%,
+  63% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ixera-pregunta-3 {
+  0%,
+  66% {
+    opacity: 0;
+  }
+  69%,
+  96% {
+    opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Lectura i: entra poco después de su pregunta y se queda hasta el final del ciclo. */
+@keyframes ixera-lectura-1 {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  12%,
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ixera-lectura-2 {
+  0%,
+  41% {
+    opacity: 0;
+  }
+  45%,
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ixera-lectura-3 {
+  0%,
+  74% {
+    opacity: 0;
+  }
+  78%,
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* =====================================================================
+   CAPAS: barra, tarjetas, proceso, llamada final y pie
+   ===================================================================== */
+/* Corchetes de interfaz en las tarjetas (ocupan toda la tarjeta). */
+.tarjeta-deco {
+  inset: 0;
+}
+.ixera-esq {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--acento);
+  opacity: 0.55;
+  transition:
+    opacity 160ms var(--ease-premium),
+    transform 300ms var(--ease-premium) 250ms;
+}
+.ixera-esq-si {
+  top: 10px;
+  left: 10px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+  transform-origin: top left;
+}
+.ixera-esq-sd {
+  top: 10px;
+  right: 10px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform-origin: top right;
+}
+.ixera-esq-ii {
+  bottom: 10px;
+  left: 10px;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+  transform-origin: bottom left;
+}
+.ixera-esq-id {
+  right: 10px;
+  bottom: 10px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+  transform-origin: bottom right;
+}
+.tarjeta-oferta:hover .ixera-esq,
+.tarjeta-oferta:has(a:focus-visible) .ixera-esq {
+  opacity: 1;
+}
+
+/* Proceso: cada paso enciende su tramo de la línea y su número. */
+.paso-proceso {
+  position: relative;
+}
+.paso-proceso::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--acento), transparent);
+  transform-origin: left;
+  transition: transform 600ms var(--ease-premium) 200ms;
+}
+.paso-numero {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--acento) 60%, transparent);
+  border-radius: 999px;
+  transition: opacity 400ms var(--ease-premium) 300ms;
+}
+
+/* Llamada final: retícula fija detrás y destello que cruza el botón principal una vez. */
+.llamada {
+  isolation: isolate;
+}
+.llamada-deco {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.ixera-reticula {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(110 231 249 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(110 231 249 / 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(60% 70% at 50% 40%, black, transparent);
+}
+.llamada-acciones .boton:first-child {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Barra y pie: línea de interfaz. */
+.nav-fondo::after {
+  content: "";
+  position: absolute;
+  inset: auto 22% -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--acento), transparent);
+  transform: scaleX(0);
+  transition: transform 400ms var(--ease-premium);
+}
+html[data-desplazado="si"] .nav-fondo::after {
+  transform: scaleX(1);
+}
+.pie::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--acento), transparent);
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-revelar="si"] [data-revelar]:not([data-visible]) .ixera-esq {
+    transform: scale(0.4);
+  }
+  html[data-revelar="si"] [data-revelar]:not([data-visible]) .paso-proceso::before,
+  html[data-revelar="si"] .paso-proceso[data-revelar]:not([data-visible])::before {
+    transform: scaleX(0);
+  }
+  html[data-revelar="si"] .paso-proceso[data-revelar]:not([data-visible]) .paso-numero {
+    opacity: 0.3;
+  }
+  .llamada-acciones .boton:first-child::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.45), transparent 70%);
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  .llamada-acciones[data-visible] .boton:first-child::after {
+    animation: ixera-destello 900ms ease-out 500ms both;
+  }
+}
+
+@keyframes ixera-destello {
+  from {
+    transform: translateX(-110%);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(110%);
+    opacity: 1;
   }
 }

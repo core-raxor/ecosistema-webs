@@ -3,7 +3,8 @@
  * Los mensajes aparecen en orden y al final llega la ficha: lo que vende Vaxen.
  *
  * Solo HTML y CSS (solo transform y opacity). Decorativo: aria-hidden.
- * Sin el verde ni los iconos de WhatsApp: el canal se nombra en texto.
+ * Sin el verde ni los iconos de WhatsApp: el canal se nombra en texto y se alterna
+ * (Web / WhatsApp) en cada vuelta.
  * La conversación es ilustrativa y lo dice ("Conversación de ejemplo").
  */
 
@@ -34,8 +35,10 @@ export function Motivo() {
           <div className="rounded-2xl border border-borde-fuerte bg-superficie p-3 sm:p-4">
             <div className="flex items-center gap-2 border-b border-borde pb-2.5">
               <span className="vaxen-en-linea size-2 rounded-full bg-acento" />
-              <p className="font-mono text-[10px] tracking-[0.16em] text-texto-tenue uppercase">
-                Asistente · WhatsApp
+              {/* El canal se alterna en cada vuelta: mismo asistente, dos canales */}
+              <p className="relative h-4 flex-1 font-mono text-[10px] tracking-[0.16em] text-texto-tenue uppercase">
+                <span className="vaxen-canal-web absolute inset-0">Asistente · Web</span>
+                <span className="vaxen-canal-wa absolute inset-0">Asistente · WhatsApp</span>
               </p>
             </div>
             <ul className="mt-3 space-y-2 text-[13px] leading-snug">

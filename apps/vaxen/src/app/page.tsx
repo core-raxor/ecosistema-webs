@@ -8,6 +8,7 @@ import {
   PreguntasFrecuentes,
   Seccion,
 } from "@ecosistema/diseno";
+import { DecoCierre, DecoTarjeta } from "@/identidad/Capas";
 import { Motivo } from "@/identidad/Motivo";
 import { MARCA, conBorradores, contenido, ficha, productos, servicios } from "@/sitio";
 
@@ -39,6 +40,7 @@ export default function Inicio() {
             ofertas={productos}
             rutaBase="/productos"
             mostrarPendientes={conBorradores}
+            decoracion={<DecoTarjeta />}
           />
         </Seccion>
       ) : null}
@@ -54,6 +56,7 @@ export default function Inicio() {
             ofertas={servicios}
             rutaBase="/servicios"
             mostrarPendientes={conBorradores}
+            decoracion={<DecoTarjeta />}
           />
         </Seccion>
       ) : null}
@@ -74,6 +77,7 @@ export default function Inicio() {
         rotulo="Hablemos"
         titulo={secciones.cierre.titulo}
         texto={CONTACTO.tiempoRespuesta}
+        decoracion={<DecoCierre />}
       >
         <BotonesContacto marca={MARCA} />
       </LlamadaFinal>

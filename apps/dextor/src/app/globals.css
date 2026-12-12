@@ -77,3 +77,142 @@ h3 {
     transform: translateY(0);
   }
 }
+
+/* Revelado de la línea del gráfico y zonas resaltadas en orden (ciclo de 10 s).
+   Sin animación: línea completa y sin contornos. */
+.dextor-revelar-linea {
+  transform-box: fill-box;
+  transform-origin: left;
+}
+.dextor-zona {
+  box-shadow: inset 0 0 0 1px var(--acento);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-animar="si"] .dextor-revelar-linea {
+    animation: dextor-revelar 10s var(--ease-premium) infinite;
+  }
+  [data-animar="si"] .dextor-zona-1 {
+    animation: dextor-zona 10s ease-in-out infinite;
+  }
+  [data-animar="si"] .dextor-zona-2 {
+    animation: dextor-zona 10s ease-in-out 2.5s infinite;
+  }
+  [data-animar="si"] .dextor-zona-3 {
+    animation: dextor-zona 10s ease-in-out 5s infinite;
+  }
+  [data-animar="si"] .dextor-zona-4 {
+    animation: dextor-zona 10s ease-in-out 7.5s infinite;
+  }
+}
+@keyframes dextor-revelar {
+  0% {
+    transform: scaleX(0);
+  }
+  24%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes dextor-zona {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  4%,
+  21% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0;
+  }
+}
+
+/* =====================================================================
+   CAPAS: barras en tarjetas, eje de tiempo en el proceso, cierre y líneas de interfaz
+   ===================================================================== */
+.dextor-barra {
+  transform-origin: bottom;
+  transition: transform 400ms var(--ease-premium);
+}
+
+/* Proceso como eje de tiempo: tramo superior que se revela y nodo que aparece. */
+.paso-proceso {
+  position: relative;
+}
+.paso-proceso::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--acento);
+  opacity: 0.7;
+  transform-origin: left;
+  transition: transform 500ms var(--ease-premium) 150ms;
+}
+.paso-numero {
+  position: relative;
+  padding-left: 1.1rem;
+}
+.paso-numero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: -0.275rem;
+  border-radius: 999px;
+  background: var(--acento);
+  transition: transform 300ms var(--ease-premium) 450ms;
+}
+
+/* Llamada final: gráfica grande y tenue detrás del texto. */
+.llamada {
+  isolation: isolate;
+}
+.llamada-deco {
+  position: absolute;
+  inset: 30% 0 0;
+  z-index: -1;
+  opacity: 0.18;
+}
+.dextor-cierre-grafica {
+  width: 100%;
+  height: 100%;
+}
+
+/* Barra y pie: línea de interfaz. */
+.nav-fondo::after {
+  content: "";
+  position: absolute;
+  inset: auto 6% -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--acento), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 400ms var(--ease-premium);
+}
+html[data-desplazado="si"] .nav-fondo::after {
+  transform: scaleX(1);
+}
+.pie::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--acento), transparent 60%);
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-revelar="si"] [data-revelar]:not([data-visible]) .dextor-barra {
+    transform: scaleY(0);
+  }
+  html[data-revelar="si"] .paso-proceso[data-revelar]:not([data-visible])::before {
+    transform: scaleX(0);
+  }
+  html[data-revelar="si"] .paso-proceso[data-revelar]:not([data-visible]) .paso-numero::before {
+    transform: scale(0);
+  }
+}

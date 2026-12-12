@@ -1,7 +1,8 @@
 /**
  * Motivo visual de Kyrexis: una constelación. En el centro, la persona (el criterio);
  * alrededor, las seis marcas que construye, unidas a ella. Pulsos suaves salen del centro
- * hacia cada marca: el ecosistema nace de una sola persona.
+ * hacia cada marca, que flota a su propio ritmo y se ilumina por turnos: el ecosistema nace
+ * de una sola persona.
  *
  * SVG plano + CSS (solo transform y opacity). Decorativo: aria-hidden.
  * Sin rostros ni fotos: Fernando aún no tiene foto profesional y no se usan caras generadas.
@@ -25,6 +26,7 @@ const NODOS = marcasDelEcosistema.map((f, i) => {
     x: CX + RX * Math.cos(a),
     y: CY + RY * Math.sin(a),
     clase: `kyrexis-pulso-${i + 1}`,
+    nodo: `kyrexis-nodo-${i + 1}`,
     d: `${-i * 0.7}s`,
   };
 });
@@ -91,7 +93,15 @@ export function Motivo() {
 
           {/* Marcas */}
           {NODOS.map((n) => (
-            <g key={`n-${n.nombre}`}>
+            <g key={`n-${n.nombre}`} className={n.nodo}>
+              <circle
+                cx={n.x}
+                cy={n.y}
+                r="10"
+                fill="none"
+                className="kyrexis-turno stroke-acento"
+                strokeWidth="1"
+              />
               <circle
                 cx={n.x}
                 cy={n.y}

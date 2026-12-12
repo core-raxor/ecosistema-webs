@@ -19,7 +19,7 @@ export function Pie({
 }) {
   const otras = MARCAS.filter((m) => m !== marca).map((m) => ECOSISTEMA[m]);
   return (
-    <footer className="border-t border-borde pt-16 pb-10">
+    <footer className="pie relative border-t border-borde pt-16 pb-10">
       <Contenedor>
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">

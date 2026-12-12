@@ -22,27 +22,28 @@ const alturas = Array.from({ length: BARRAS }, (_, i) => {
 const VERTICALES = Array.from({ length: 31 }, (_, i) => (i - 15) * 140);
 const HORIZONTALES = Array.from({ length: 9 }, (_, i) => Math.round(400 * ((i + 1) / 9) ** 2));
 
+/** Tres pares pregunta → lectura que se turnan en un ciclo de 12 s. */
 const LECTURAS = [
   {
+    pregunta: "¿Cómo van las ventas esta semana?",
     rotulo: "Ventas · semana",
     cifra: "+12,4 %",
     fuente: "CRM",
     clase: "left-[4%] top-[8%]",
-    d: "0s",
   },
   {
+    pregunta: "¿Cuánta caja tenemos hoy?",
     rotulo: "Caja disponible",
     cifra: "$48.200",
     fuente: "Banco",
     clase: "right-[5%] top-[2%]",
-    d: "-2.3s",
   },
   {
+    pregunta: "¿Cuántos pedidos faltan por enviar?",
     rotulo: "Pedidos pendientes",
     cifra: "17",
     fuente: "Tienda",
     clase: "right-[14%] bottom-[30%]",
-    d: "-4.6s",
   },
 ];
 
@@ -103,11 +104,10 @@ export function Motivo() {
 
       {/* Lecturas HUD (solo pantallas grandes, para no tapar el texto en móvil) */}
       <div className="absolute inset-x-0 top-[38%] bottom-[8%] hidden lg:block">
-        {LECTURAS.map((l) => (
+        {LECTURAS.map((l, i) => (
           <div
             key={l.rotulo}
-            className={`ixera-lectura absolute rounded-md border border-borde-fuerte bg-superficie/90 px-4 py-3 ${l.clase}`}
-            style={{ animationDelay: l.d }}
+            className={`ixera-lectura ixera-lectura-${i + 1} absolute rounded-md border border-borde-fuerte bg-superficie/90 px-4 py-3 ${l.clase}`}
           >
             <Esquinas />
             <p className="font-mono text-[10px] tracking-[0.18em] text-texto-tenue uppercase">
@@ -122,11 +122,18 @@ export function Motivo() {
         </p>
       </div>
 
-      {/* Pregunta por voz */}
-      <p className="absolute inset-x-0 top-[calc(58%+6.5rem)] text-center font-mono text-xs text-texto-suave sm:top-[calc(58%+7.5rem)] sm:text-sm">
-        <span className="text-acento">›</span> ¿Cómo cerramos la semana?
-        <span className="ixera-cursor ml-1 inline-block h-[1em] w-[0.5ch] translate-y-[0.15em] bg-acento" />
-      </p>
+      {/* Preguntas por voz: se turnan; cada una "suelta" su lectura */}
+      <div className="absolute inset-x-0 top-[calc(58%+6.5rem)] h-6 font-mono text-xs text-texto-suave sm:top-[calc(58%+7.5rem)] sm:text-sm">
+        {LECTURAS.map((l, i) => (
+          <p
+            key={l.pregunta}
+            className={`ixera-pregunta ixera-pregunta-${i + 1} absolute inset-x-0 text-center`}
+          >
+            <span className="text-acento">›</span> {l.pregunta}
+            <span className="ixera-cursor ml-1 inline-block h-[1em] w-[0.5ch] translate-y-[0.15em] bg-acento" />
+          </p>
+        ))}
+      </div>
     </ContenedorMotivo>
   );
 }

@@ -1,5 +1,6 @@
 import { CabeceraPagina, ListadoOfertas } from "@ecosistema/diseno";
 import { metadatosDePagina } from "@ecosistema/seo";
+import { DecoTarjeta } from "@/identidad/Capas";
 import { MARCA, conBorradores, contenido, productos } from "@/sitio";
 
 const { titulo, descripcion } = contenido.secciones.productos;
@@ -15,6 +16,7 @@ export default function Productos() {
         rutaBase="/productos"
         marca={MARCA}
         mostrarPendientes={conBorradores}
+        decoracion={<DecoTarjeta />}
       />
     </>
   );

@@ -7,7 +7,7 @@ import { orden } from "./utilidades";
 /** Pasos del proceso, numerados en monoespaciada. */
 export function ListaProceso({ pasos }: { pasos: readonly Paso[] }) {
   return (
-    <ol className="grid gap-px overflow-hidden rounded-3xl border border-borde bg-borde md:grid-cols-3">
+    <ol className="proceso grid gap-px overflow-hidden rounded-3xl border border-borde bg-borde md:grid-cols-3">
       {pasos.map((p, i) => (
         <li
           key={i}
@@ -15,7 +15,9 @@ export function ListaProceso({ pasos }: { pasos: readonly Paso[] }) {
           style={orden(i)}
           className="paso-proceso bg-superficie p-7 sm:p-8"
         >
-          <span className="font-mono text-sm text-acento">{String(i + 1).padStart(2, "0")}</span>
+          <span className="paso-numero inline-block font-mono text-sm text-acento">
+            {String(i + 1).padStart(2, "0")}
+          </span>
           <h3 className="mt-6 text-xl font-semibold">
             <TextoContenido texto={p.titulo} />
           </h3>
@@ -57,17 +59,20 @@ export function LlamadaFinal({
   rotulo,
   titulo,
   texto,
+  decoracion,
   children,
 }: {
   rotulo?: string;
   titulo: string;
   texto?: string;
+  /** Adorno animado propio de la marca (decorativo). */
+  decoracion?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section aria-labelledby="llamada-final" className="py-20 sm:py-28">
       <Contenedor>
-        <div className="relative overflow-hidden rounded-[2rem] border border-borde bg-[radial-gradient(80%_120%_at_50%_0%,var(--acento-suave),transparent_70%),var(--superficie)] px-6 py-16 text-center sm:px-12 sm:py-20">
+        <div className="llamada relative overflow-hidden rounded-[2rem] border border-borde bg-[radial-gradient(80%_120%_at_50%_0%,var(--acento-suave),transparent_70%),var(--superficie)] px-6 py-16 text-center sm:px-12 sm:py-20">
           {rotulo ? <Rotulo className="mb-4">{rotulo}</Rotulo> : null}
           <h2
             id="llamada-final"
@@ -76,7 +81,12 @@ export function LlamadaFinal({
             {titulo}
           </h2>
           {texto ? <p className="mx-auto mt-4 max-w-xl text-texto-suave">{texto}</p> : null}
-          <div data-revelar="" className="mt-8 flex justify-center">
+          {decoracion ? (
+            <div aria-hidden="true" data-revelar="" className="llamada-deco pointer-events-none">
+              {decoracion}
+            </div>
+          ) : null}
+          <div data-revelar="" className="llamada-acciones mt-8 flex justify-center">
             {children}
           </div>
         </div>

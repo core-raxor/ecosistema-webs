@@ -1,6 +1,7 @@
 import type { Oferta, Precio } from "@ecosistema/contenido";
 import { llevaEtiquetaPorDefinir } from "@ecosistema/contenido/cliente";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { EtiquetaPorDefinir } from "./Diseno";
 import { IconoCheck, IconoFlecha } from "./Iconos";
 import { TextoContenido } from "./Texto";
@@ -39,6 +40,7 @@ export function TarjetaOferta({
   grande = false,
   mostrarPendientes,
   nivelTitulo = 3,
+  decoracion,
 }: {
   oferta: Oferta;
   href: string;
@@ -46,6 +48,8 @@ export function TarjetaOferta({
   mostrarPendientes: boolean;
   /** h2 si la tarjeta va directo bajo el h1 de la página; h3 si va dentro de una sección. */
   nivelTitulo?: 2 | 3;
+  /** Adorno animado propio de la marca (decorativo, esquina inferior derecha). */
+  decoracion?: ReactNode;
 }) {
   const Titulo = nivelTitulo === 2 ? "h2" : "h3";
   const pendiente =
@@ -60,13 +64,18 @@ export function TarjetaOferta({
       )}
     >
       <div className="mb-6 flex items-center justify-between gap-3">
-        {pendiente ? (
-          <EtiquetaPorDefinir
-            texto={llevaEtiquetaPorDefinir(oferta) ? "Por definir" : "Borrador"}
-          />
-        ) : (
-          <span />
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {oferta.destacado ? (
+            <span className="etiqueta-recomendado inline-flex items-center rounded-full bg-acento px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-sobre-acento uppercase">
+              Recomendado
+            </span>
+          ) : null}
+          {pendiente ? (
+            <EtiquetaPorDefinir
+              texto={llevaEtiquetaPorDefinir(oferta) ? "Por definir" : "Borrador"}
+            />
+          ) : null}
+        </div>
         <PrecioOferta precio={oferta.precio} />
       </div>
 
@@ -97,6 +106,14 @@ export function TarjetaOferta({
         Ver detalle
         <IconoFlecha className="transition-transform duration-300 ease-premium group-hover:translate-x-1" />
       </p>
+      {decoracion ? (
+        <span
+          aria-hidden="true"
+          className="tarjeta-deco pointer-events-none absolute right-6 bottom-6 sm:right-8 sm:bottom-8"
+        >
+          {decoracion}
+        </span>
+      ) : null}
       {/* El foco del enlace se marca en toda la tarjeta. */}
       <span className="pointer-events-none absolute inset-0 rounded-3xl ring-acento group-has-[a:focus-visible]:ring-2" />
     </article>
@@ -112,11 +129,13 @@ export function BentoOfertas({
   rutaBase,
   mostrarPendientes,
   nivelTitulo = 3,
+  decoracion,
 }: {
   ofertas: readonly Oferta[];
   rutaBase: string;
   mostrarPendientes: boolean;
   nivelTitulo?: 2 | 3;
+  decoracion?: ReactNode;
 }) {
   if (ofertas.length === 0) return null;
   const indiceGrande = Math.max(
@@ -144,6 +163,7 @@ export function BentoOfertas({
             grande={i === 0}
             mostrarPendientes={mostrarPendientes}
             nivelTitulo={nivelTitulo}
+            decoracion={decoracion}
           />
         </li>
       ))}
