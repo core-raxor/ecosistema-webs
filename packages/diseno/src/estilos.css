@@ -133,6 +133,133 @@
   }
 }
 
+/* =====================================================================
+   ANIMACIONES POR CAPA (comunes a las 7 webs)
+   Solo transform/translate/scale y opacity. Los estados ocultos solo existen sin
+   movimiento reducido y con JavaScript activo (ActivarAnimaciones pone los atributos).
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Entradas escalonadas: tarjetas, pasos, preguntas y botones de cierre. */
+  [data-revelar] {
+    transition:
+      opacity 500ms var(--ease-premium),
+      transform 500ms var(--ease-premium);
+    transition-delay: calc(var(--orden, 0) * 70ms);
+  }
+  html[data-revelar="si"] [data-revelar]:not([data-visible]) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  /* Barra: el fondo de vidrio se desvanece arriba del todo y vuelve al bajar 48 px. */
+  .nav-fondo {
+    transition: opacity 240ms var(--ease-premium);
+  }
+  html[data-desplazado="no"] .nav-fondo {
+    opacity: 0;
+  }
+
+  /* Menú móvil: el panel baja y los enlaces aparecen cada 40 ms. */
+  .menu-movil:not([hidden]) {
+    animation: entrar-arriba 280ms var(--ease-premium) both;
+  }
+  .menu-movil:not([hidden]) .menu-enlace {
+    animation: entrar-arriba 280ms var(--ease-premium) both;
+    animation-delay: calc(var(--orden, 0) * 40ms);
+  }
+
+  /* Preguntas frecuentes: la respuesta entra; la altura cambia al instante. */
+  .preguntas details[open] .respuesta {
+    animation: entrar-arriba 200ms var(--ease-premium) both;
+  }
+
+  /* Formulario: error junto al campo, campo con error que se sacude, éxito que entra. */
+  .error-campo,
+  .error-formulario {
+    animation: aparecer 200ms ease-out both;
+  }
+  [aria-invalid="true"] {
+    animation: sacudir 240ms ease-in-out;
+  }
+  .formulario-exito {
+    animation: entrar-abajo 400ms var(--ease-premium) both;
+  }
+  .puntos-enviando > span {
+    animation: latir 900ms ease-in-out infinite;
+  }
+  .puntos-enviando > span:nth-child(2) {
+    animation-delay: 150ms;
+  }
+  .puntos-enviando > span:nth-child(3) {
+    animation-delay: 300ms;
+  }
+
+  /* Microinteracciones: la flecha del botón avanza; subrayado que crece en la navegación. */
+  .boton > svg:last-child {
+    transition: translate 160ms var(--ease-premium);
+  }
+  .boton:hover > svg:last-child {
+    translate: 2px 0;
+  }
+  .enlace-nav::after {
+    content: "";
+    position: absolute;
+    inset-inline: 1rem;
+    bottom: 0.35rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 160ms var(--ease-premium);
+  }
+  .enlace-nav:hover::after,
+  .enlace-nav:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes entrar-arriba {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes entrar-abajo {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes sacudir {
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes latir {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 /* Movimiento reducido: todo queda en su fotograma final. */
 @media (prefers-reduced-motion: reduce) {
   *,

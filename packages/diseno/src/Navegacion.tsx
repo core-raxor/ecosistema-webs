@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ActivarAnimaciones } from "./ActivarAnimaciones";
 import { Logotipo } from "./LogoKyrexis";
 import { claseBoton } from "./Diseno";
 import { MenuMovil, type EnlaceNav } from "./MenuMovil";
@@ -22,8 +23,10 @@ export function Navegacion({
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
       <nav
         aria-label="Principal"
-        className="vidrio relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full pr-2 pl-5"
+        className="relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full pr-2 pl-5"
       >
+        {/* Fondo de vidrio en su propia capa: se desvanece arriba del todo y vuelve al bajar. */}
+        <span aria-hidden="true" className="nav-fondo vidrio absolute inset-0 -z-10 rounded-full" />
         <Link href="/" className="flex items-baseline gap-3 rounded-full">
           <Logotipo nombre={nombre} />
           {referencia ? (
@@ -38,7 +41,7 @@ export function Navegacion({
             <li key={e.href}>
               <Link
                 href={e.href}
-                className="rounded-full px-4 py-2 text-sm text-texto-suave transition-colors hover:text-texto"
+                className="enlace-nav relative rounded-full px-4 py-2 text-sm text-texto-suave transition-colors hover:text-texto"
               >
                 {e.etiqueta}
               </Link>
@@ -53,6 +56,7 @@ export function Navegacion({
 
         <MenuMovil enlaces={enlaces} accion={accion} />
       </nav>
+      <ActivarAnimaciones />
     </header>
   );
 }

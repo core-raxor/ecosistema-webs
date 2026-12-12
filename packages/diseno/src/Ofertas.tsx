@@ -4,7 +4,7 @@ import Link from "next/link";
 import { EtiquetaPorDefinir } from "./Diseno";
 import { IconoCheck, IconoFlecha } from "./Iconos";
 import { TextoContenido } from "./Texto";
-import { cx } from "./utilidades";
+import { cx, orden } from "./utilidades";
 
 export function textoPrecio(precio: Precio): string {
   switch (precio.tipo) {
@@ -54,13 +54,19 @@ export function TarjetaOferta({
   return (
     <article
       className={cx(
-        "group relative flex h-full flex-col rounded-3xl border border-borde bg-superficie p-6 transition-colors duration-300 ease-premium hover:border-acento/60 sm:p-8",
+        "tarjeta-oferta group relative flex h-full flex-col rounded-3xl border border-borde bg-superficie p-6 transition-[border-color,translate] duration-300 ease-premium hover:-translate-y-[3px] hover:border-acento/60 sm:p-8",
         grande &&
           "bg-[radial-gradient(120%_80%_at_0%_0%,var(--acento-suave),transparent_60%),var(--superficie)]",
       )}
     >
       <div className="mb-6 flex items-center justify-between gap-3">
-        {pendiente ? <EtiquetaPorDefinir /> : <span />}
+        {pendiente ? (
+          <EtiquetaPorDefinir
+            texto={llevaEtiquetaPorDefinir(oferta) ? "Por definir" : "Borrador"}
+          />
+        ) : (
+          <span />
+        )}
         <PrecioOferta precio={oferta.precio} />
       </div>
 
@@ -124,6 +130,8 @@ export function BentoOfertas({
       {ordenadas.map((o, i) => (
         <li
           key={o.slug}
+          data-revelar=""
+          style={orden(i)}
           className={cx(
             i === 0 && !unica && "md:col-span-4 md:row-span-2",
             i === 0 && unica && "md:col-span-6",
@@ -155,7 +163,12 @@ export function DetalleOferta({
     mostrarPendientes && (oferta.estado === "borrador" || llevaEtiquetaPorDefinir(oferta));
   return (
     <div>
-      {pendiente ? <EtiquetaPorDefinir className="mb-5" /> : null}
+      {pendiente ? (
+        <EtiquetaPorDefinir
+          className="mb-5"
+          texto={llevaEtiquetaPorDefinir(oferta) ? "Por definir" : "Borrador"}
+        />
+      ) : null}
       <h1 className="text-4xl leading-tight font-semibold sm:text-5xl">
         <TextoContenido texto={oferta.nombre} />
       </h1>

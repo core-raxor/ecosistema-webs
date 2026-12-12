@@ -2,13 +2,19 @@ import type { Paso, Pregunta } from "@ecosistema/contenido";
 import type { ReactNode } from "react";
 import { Contenedor, Rotulo } from "./Diseno";
 import { TextoContenido } from "./Texto";
+import { orden } from "./utilidades";
 
 /** Pasos del proceso, numerados en monoespaciada. */
 export function ListaProceso({ pasos }: { pasos: readonly Paso[] }) {
   return (
     <ol className="grid gap-px overflow-hidden rounded-3xl border border-borde bg-borde md:grid-cols-3">
       {pasos.map((p, i) => (
-        <li key={i} className="bg-superficie p-7 sm:p-8">
+        <li
+          key={i}
+          data-revelar=""
+          style={orden(i)}
+          className="paso-proceso bg-superficie p-7 sm:p-8"
+        >
           <span className="font-mono text-sm text-acento">{String(i + 1).padStart(2, "0")}</span>
           <h3 className="mt-6 text-xl font-semibold">
             <TextoContenido texto={p.titulo} />
@@ -25,7 +31,7 @@ export function ListaProceso({ pasos }: { pasos: readonly Paso[] }) {
 /** Preguntas frecuentes con <details>: accesible y sin JavaScript. */
 export function PreguntasFrecuentes({ preguntas }: { preguntas: readonly Pregunta[] }) {
   return (
-    <div className="divide-y divide-borde border-y border-borde">
+    <div data-revelar="" className="preguntas divide-y divide-borde border-y border-borde">
       {preguntas.map((p, i) => (
         <details key={i} className="group py-1">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-5 text-left text-lg font-medium [&::-webkit-details-marker]:hidden">
@@ -37,7 +43,7 @@ export function PreguntasFrecuentes({ preguntas }: { preguntas: readonly Pregunt
               +
             </span>
           </summary>
-          <p className="max-w-3xl pb-6 leading-relaxed text-texto-suave">
+          <p className="respuesta max-w-3xl pb-6 leading-relaxed text-texto-suave">
             <TextoContenido texto={p.respuesta} />
           </p>
         </details>
@@ -70,7 +76,9 @@ export function LlamadaFinal({
             {titulo}
           </h2>
           {texto ? <p className="mx-auto mt-4 max-w-xl text-texto-suave">{texto}</p> : null}
-          <div className="mt-8 flex justify-center">{children}</div>
+          <div data-revelar="" className="mt-8 flex justify-center">
+            {children}
+          </div>
         </div>
       </Contenedor>
     </section>

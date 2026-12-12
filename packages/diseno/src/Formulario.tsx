@@ -132,7 +132,10 @@ export function Formulario({
   if (estado.tipo === "exito") {
     const mensaje = mensajeWhatsApp(marca, `Acabo de enviar la solicitud ${estado.solicitud}.`);
     return (
-      <div className="rounded-3xl border border-acento/40 bg-superficie p-7 sm:p-9" role="status">
+      <div
+        className="formulario-exito rounded-3xl border border-acento/40 bg-superficie p-7 sm:p-9"
+        role="status"
+      >
         <p className="font-mono text-xs tracking-[0.18em] text-acento uppercase">
           Solicitud recibida
         </p>
@@ -234,7 +237,7 @@ export function Formulario({
       {estado.tipo === "error" ? (
         <div
           role="alert"
-          className="rounded-2xl border border-red-400/40 bg-red-400/10 p-4 text-sm"
+          className="error-formulario rounded-2xl border border-red-400/40 bg-red-400/10 p-4 text-sm"
         >
           <p className="text-red-200">{estado.mensaje}</p>
           <a
@@ -252,11 +255,12 @@ export function Formulario({
         <button type="submit" disabled={enviando} className={claseBoton("primario")}>
           {enviando ? (
             <>
-              <span
-                aria-hidden="true"
-                className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
-              />
-              Enviando…
+              Enviando
+              <span aria-hidden="true" className="puntos-enviando inline-flex gap-0.5">
+                <span>.</span>
+                <span>.</span>
+                <span>.</span>
+              </span>
             </>
           ) : (
             definicion.boton
@@ -373,7 +377,7 @@ function CampoFormulario({
         </p>
       ) : null}
       {error ? (
-        <p id={idError} className="mt-1.5 text-sm text-red-300">
+        <p id={idError} className="error-campo mt-1.5 text-sm text-red-300">
           {error}
         </p>
       ) : null}

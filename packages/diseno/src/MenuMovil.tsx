@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { cx } from "./utilidades";
+import { cx, orden } from "./utilidades";
 
 export type EnlaceNav = { href: string; etiqueta: string };
 
@@ -15,6 +15,8 @@ export function MenuMovil({
   accion: EnlaceNav;
 }) {
   const [abierto, setAbierto] = useState(false);
+  // El botón de acción va al final; si un enlace apunta al mismo sitio, no se repite.
+  const lista = [...enlaces.filter((e) => e.href !== accion.href), accion];
   const id = useId();
   const boton = useRef<HTMLButtonElement>(null);
 
@@ -53,17 +55,17 @@ export function MenuMovil({
       <div
         id={id}
         hidden={!abierto}
-        className="vidrio absolute inset-x-4 top-[calc(100%+0.5rem)] rounded-2xl p-3"
+        className="menu-movil vidrio absolute inset-x-4 top-[calc(100%+0.5rem)] rounded-2xl p-3"
       >
         <ul className="flex flex-col">
-          {[...enlaces, accion].map((e, i) => (
-            <li key={e.href}>
+          {lista.map((e, i) => (
+            <li key={e.href} className="menu-enlace" style={orden(i)}>
               <Link
                 href={e.href}
                 onClick={() => setAbierto(false)}
                 className={cx(
                   "block rounded-xl px-4 py-3 text-base",
-                  i === enlaces.length
+                  i === lista.length - 1
                     ? "mt-1 bg-acento font-semibold text-sobre-acento"
                     : "hover:bg-superficie-alta",
                 )}

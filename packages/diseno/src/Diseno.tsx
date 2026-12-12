@@ -71,7 +71,7 @@ const estilosBoton: Record<Variante, string> = {
 };
 
 const baseBoton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[filter,color,border-color] duration-200 ease-premium disabled:cursor-not-allowed disabled:opacity-60";
+  "boton group/boton inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[filter,color,border-color,translate,scale] duration-150 ease-premium hover:-translate-y-px active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0";
 
 export function claseBoton(variante: Variante = "primario", extra?: string): string {
   return cx(baseBoton, estilosBoton[variante], extra);
@@ -111,8 +111,17 @@ export function EnlaceBoton({
   );
 }
 
-/** Etiqueta visible solo en desarrollo y vista previa para contenido pendiente. */
-export function EtiquetaPorDefinir({ className }: { className?: string }) {
+/**
+ * Etiqueta visible solo en desarrollo y vista previa para contenido pendiente:
+ * "Por definir" si falta texto; "Borrador" si está completo pero sin aprobar.
+ */
+export function EtiquetaPorDefinir({
+  className,
+  texto = "Por definir",
+}: {
+  className?: string;
+  texto?: string;
+}) {
   return (
     <span
       className={cx(
@@ -120,7 +129,7 @@ export function EtiquetaPorDefinir({ className }: { className?: string }) {
         className,
       )}
     >
-      Por definir
+      {texto}
     </span>
   );
 }

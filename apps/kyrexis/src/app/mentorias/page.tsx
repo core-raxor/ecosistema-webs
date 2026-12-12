@@ -3,7 +3,8 @@ import { metadatosDePagina } from "@ecosistema/seo";
 import { MARCA, conBorradores, formularios, mentorias } from "@/sitio";
 
 const titulo = "Aprende a usar la tecnología con criterio";
-const descripcion = "Mentorías uno a uno, capacitación para equipos y asesorías puntuales.";
+const descripcion =
+  "Una sesión puntual, un mes o tres meses de acompañamiento, según lo que necesites.";
 
 export const metadata = metadatosDePagina({ titulo: "Mentorías", descripcion, ruta: "/mentorias" });
 

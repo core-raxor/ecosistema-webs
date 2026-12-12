@@ -59,7 +59,7 @@ export default function Inicio() {
           id="mentorias"
           rotulo="Mentorías y consultoría"
           titulo="Aprende a usar la tecnología con criterio"
-          descripcion="Mentorías uno a uno, capacitación para equipos y asesorías puntuales."
+          descripcion="Una sesión puntual, un mes o tres meses de acompañamiento, según lo que necesites."
         >
           <BentoOfertas
             ofertas={mentorias}
