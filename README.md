@@ -4,15 +4,15 @@ Monorepo con las 7 webs del ecosistema de Fernando Paredes Torres. Cada web es u
 propia, con su dominio y su proyecto en Vercel. Todas comparten paquetes de contenido, diseño,
 formularios, SEO y aviso legal.
 
-| Web     | Qué vende                    | Carpeta        | Puerto local | Dominio    |
-| ------- | ---------------------------- | -------------- | ------------ | ---------- |
-| Kyrexis | Marca personal               | `apps/kyrexis` | 3007         | kyrexis.co |
-| Ixera   | Sistema operativo de negocio | `apps/ixera`   | 3004         | ixera.co   |
-| Nixen   | Agentes de IA                | `apps/nixen`   | 3005         | nixen.co   |
-| Vaxen   | Chatbots                     | `apps/vaxen`   | 3006         | vaxen.co   |
-| Dextor  | Dashboards                   | `apps/dextor`  | 3002         | dextor.co  |
-| Raxor   | Webs premium                 | `apps/raxor`   | 3003         | raxor.co   |
-| Aelor   | Apps a medida                | `apps/aelor`   | 3001         | aelor.co   |
+| Web     | Qué vende                    | Carpeta        | Puerto local | Dominio     |
+| ------- | ---------------------------- | -------------- | ------------ | ----------- |
+| Kyrexis | Marca personal               | `apps/kyrexis` | 3007         | kyrexis.com |
+| Ixera   | Sistema operativo de negocio | `apps/ixera`   | 3004         | ixera.co    |
+| Nixen   | Agentes de IA                | `apps/nixen`   | 3005         | nixen.co    |
+| Vaxen   | Chatbots                     | `apps/vaxen`   | 3006         | vaxen.co    |
+| Dextor  | Dashboards                   | `apps/dextor`  | 3002         | dextor.co   |
+| Raxor   | Webs premium                 | `apps/raxor`   | 3003         | raxor.co    |
+| Aelor   | Apps a medida                | `apps/aelor`   | 3001         | aelor.co    |
 
 Las webs no cobran: cada oferta se cierra por formulario, WhatsApp o correo, y el pago se envía
 después como enlace seguro.

@@ -25,7 +25,7 @@ export const ECOSISTEMA: Record<Marca, FichaDeMarca> = {
   kyrexis: {
     marca: "kyrexis",
     nombre: "Kyrexis",
-    dominio: "kyrexis.co",
+    dominio: "kyrexis.com",
     vende: "Marca personal",
     resumen: "La marca personal de Fernando Paredes Torres, creador del ecosistema.",
   },
