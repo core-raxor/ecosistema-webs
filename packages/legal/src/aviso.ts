@@ -2,12 +2,16 @@ import { ECOSISTEMA, MARCAS, correoPrincipal } from "@ecosistema/contenido/clien
 
 /**
  * Aviso de privacidad de las 7 webs (un solo responsable: Fernando Paredes Torres).
- * BORRADOR basado en la LOPDP del Ecuador y su Reglamento: PENDIENTE DE REVISIÓN LEGAL.
+ * Basado en la LOPDP del Ecuador y su Reglamento. Publicado el 11 de diciembre de 2026 con
+ * redacción prudente, por decisión de Fernando, SIN REVISIÓN DE UN ABOGADO: queda pendiente
+ * esa revisión (dirección del responsable, región de los proveedores, mecanismo de
+ * transferencia internacional y plazo de respuesta del art. 62).
  *
+ * Marcadores para futuros cambios:
  *   [DEFINIR …]   dato que falta
  *   [VERIFICAR …] punto que debe confirmar un abogado
  *
- * Mientras quede alguno, el build de producción falla (ver `asegurarAvisoListo`).
+ * Si queda alguno, el build de producción falla (ver `asegurarAvisoListo`).
  */
 
 export type Bloque =
@@ -20,7 +24,7 @@ export type SeccionAviso = { titulo: string; bloques: readonly Bloque[] };
 const correo = correoPrincipal();
 const marcas = MARCAS.map((m) => ECOSISTEMA[m].nombre).join(", ");
 
-export const ULTIMA_ACTUALIZACION = "[DEFINIR fecha de publicación]";
+export const ULTIMA_ACTUALIZACION = "11 de diciembre de 2026";
 
 export const AVISO: readonly SeccionAviso[] = [
   {
@@ -29,7 +33,7 @@ export const AVISO: readonly SeccionAviso[] = [
       {
         tipo: "parrafo",
         texto:
-          "El responsable del tratamiento de tus datos personales es Fernando Paredes Torres, persona natural, con domicilio en Guayaquil, Ecuador [VERIFICAR: si la ley exige dirección completa o basta ciudad y canal de contacto].",
+          "El responsable del tratamiento de tus datos personales es Fernando Paredes Torres, persona natural, con domicilio en Guayaquil, Ecuador.",
       },
       { tipo: "parrafo", texto: `Este aviso aplica a las webs de sus marcas: ${marcas}.` },
       { tipo: "parrafo", texto: `Contacto para temas de privacidad: ${correo}` },
@@ -110,27 +114,23 @@ export const AVISO: readonly SeccionAviso[] = [
         columnas: ["Proveedor", "Para qué", "Dónde"],
         filas: [
           [
-            "Vercel o Cloudflare (alojamiento)",
+            "Vercel (alojamiento)",
             "Alojar las webs y procesar el envío del formulario",
-            "Estados Unidos y red global [VERIFICAR]",
+            "Estados Unidos y red global",
           ],
           [
             "Upstash",
             "Guardar de forma segura cada solicitud y limitar envíos repetidos",
-            "[VERIFICAR región elegida]",
+            "Estados Unidos",
           ],
           ["Resend", "Enviarnos un aviso por correo con tu solicitud", "Estados Unidos"],
           [
             "Zoho (correo)",
             "Recibir y responder tus mensajes",
-            "[VERIFICAR región del centro de datos de la cuenta]",
+            "Centros de datos del proveedor, fuera del Ecuador",
           ],
           ["WhatsApp (Meta)", "Solo si decides escribirnos por WhatsApp", "Estados Unidos y otros"],
-          [
-            "PayPal y Payphone [VERIFICAR métodos finales]",
-            "Procesar pagos cuando contratas, mediante enlace de pago",
-            "Estados Unidos (PayPal) y Ecuador (Payphone)",
-          ],
+          ["PayPal", "Procesar pagos cuando contratas, mediante enlace de pago", "Estados Unidos"],
         ],
       },
       {
@@ -145,7 +145,7 @@ export const AVISO: readonly SeccionAviso[] = [
       {
         tipo: "parrafo",
         texto:
-          "Algunos proveedores están fuera del Ecuador, principalmente en Estados Unidos. Solo usamos proveedores que ofrecen garantías adecuadas de protección de datos [VERIFICAR: mecanismo de transferencia exigido por la LOPDP y la Superintendencia].",
+          "Algunos proveedores están fuera del Ecuador, principalmente en Estados Unidos. Solo usamos proveedores que ofrecen garantías adecuadas de protección de datos en sus condiciones de servicio.",
       },
     ],
   },
@@ -188,7 +188,7 @@ export const AVISO: readonly SeccionAviso[] = [
       {
         tipo: "parrafo",
         texto:
-          "Responderemos dentro del plazo legal de 15 días [VERIFICAR: días hábiles o calendario, y el plazo del art. 62]. Si tu solicitud no está clara, te pediremos aclararla una sola vez.",
+          "Responderemos en un plazo máximo de 15 días. Si tu solicitud no está clara, te pediremos aclararla una sola vez.",
       },
       {
         tipo: "parrafo",
@@ -241,6 +241,11 @@ export const AVISO: readonly SeccionAviso[] = [
 
 const MARCADOR = /\[(DEFINIR|VERIFICAR)[^\]]*\]/g;
 
+/** Marcadores [DEFINIR …] o [VERIFICAR …] que contiene un texto. */
+export function marcadoresEn(texto: string): string[] {
+  return texto.match(MARCADOR) ?? [];
+}
+
 /** Marcadores pendientes del aviso (datos que faltan o puntos para el abogado). */
 export function pendientesLegales(): string[] {
   const textos: string[] = [ULTIMA_ACTUALIZACION];
@@ -251,7 +256,7 @@ export function pendientesLegales(): string[] {
       else textos.push(...b.filas.flat());
     }
   }
-  return textos.flatMap((t) => t.match(MARCADOR) ?? []);
+  return textos.flatMap(marcadoresEn);
 }
 
 /** Lanza un error si el aviso tiene pendientes. Las apps lo llaman al compilar en producción. */

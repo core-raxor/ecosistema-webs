@@ -3,10 +3,9 @@ import type { ContenidoMarcaEntrada } from "@ecosistema/contenido";
 /**
  * Contenido de Ixera.
  *
- * BORRADOR preparado con la información de Fernando y fuentes externas (2026-12-11).
- * Precios, plazos, mensualidades y cantidades dentro de "incluye" son SUPUESTOS por confirmar:
- * por eso todas las ofertas siguen en estado "borrador" (se ven en desarrollo y vista previa,
- * nunca en producción). Para publicar una: confírmala y cambia `estado` a "publicado".
+ * Preparado con la información de Fernando y fuentes externas (2026-12-11). Fernando confirmó
+ * precios, plazos y mensualidades el 2026-12-11: todas las ofertas están publicadas. Para
+ * ocultar una en producción, cambia su `estado` a "borrador".
  *
  * Fuentes de precios (orientativas, de proveedores con interés comercial):
  * - Neolo, Precio de una página web (2026): https://www.neolo.com/blog/precio-de-una-pagina-web.php (Desarrollo a medida desde 3 000 USD; proyectos medianos de 8 000 a 30 000 USD)
@@ -62,7 +61,7 @@ export const contenido = {
       // Precio: Neolo sitúa el desarrollo a medida desde 3 000 USD; Ixera parte de una base ya construida, por eso entrega más por un precio cercano.
       precio: { tipo: "desde", monto: 3500, moneda: "USD" },
       orden: 1,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "producto",
@@ -86,7 +85,7 @@ export const contenido = {
       precio: { tipo: "desde", monto: 7500, moneda: "USD" },
       destacado: true,
       orden: 2,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "producto",
@@ -108,7 +107,7 @@ export const contenido = {
       // Precio: El alcance cambia mucho según cuántas áreas e integraciones haya; se cotiza tras el diagnóstico.
       precio: { tipo: "cotizar" },
       orden: 3,
-      estado: "borrador",
+      estado: "publicado",
     },
   ],
 
@@ -131,7 +130,7 @@ export const contenido = {
       // Precio: Unas 20 horas de revisión y carga a la tarifa media de LatAm (41 USD/h, Lemon.io 2026).
       precio: { tipo: "desde", monto: 800, moneda: "USD" },
       orden: 1,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "servicio",
@@ -152,7 +151,7 @@ export const contenido = {
       precio: { tipo: "desde", monto: 1800, moneda: "USD" },
       destacado: true,
       orden: 2,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "servicio",
@@ -171,7 +170,7 @@ export const contenido = {
       // Precio: Cada sistema tiene su propia forma de conexión y sus costos; se cotiza tras revisarlo.
       precio: { tipo: "cotizar" },
       orden: 3,
-      estado: "borrador",
+      estado: "publicado",
     },
   ],
 

@@ -3,10 +3,9 @@ import type { ContenidoMarcaEntrada } from "@ecosistema/contenido";
 /**
  * Contenido de Nixen.
  *
- * BORRADOR preparado con la información de Fernando y fuentes externas (2026-12-11).
- * Precios, plazos, mensualidades y cantidades dentro de "incluye" son SUPUESTOS por confirmar:
- * por eso todas las ofertas siguen en estado "borrador" (se ven en desarrollo y vista previa,
- * nunca en producción). Para publicar una: confírmala y cambia `estado` a "publicado".
+ * Preparado con la información de Fernando y fuentes externas (2026-12-11). Fernando confirmó
+ * precios, plazos y mensualidades el 2026-12-11: todas las ofertas están publicadas. Para
+ * ocultar una en producción, cambia su `estado` a "borrador".
  *
  * Fuentes de precios (orientativas, de proveedores con interés comercial):
  * - GoodFirms, costo de un agente de IA para pymes: https://www.goodfirms.co/blog/ai-agent-development-cost (Referencia de unos 7 000 USD por un agente de una tarea (mercado de EE. UU.))
@@ -63,7 +62,7 @@ export const contenido = {
       // Precio: GoodFirms estima unos 7 000 USD por un agente de una tarea en pymes de EE. UU.; con tarifas de LatAm (41 USD/h, Lemon.io) y base propia baja mucho.
       precio: { tipo: "desde", monto: 1200, moneda: "USD" },
       orden: 1,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "producto",
@@ -86,7 +85,7 @@ export const contenido = {
       precio: { tipo: "desde", monto: 1800, moneda: "USD" },
       destacado: true,
       orden: 2,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "producto",
@@ -108,7 +107,7 @@ export const contenido = {
       // Precio: Equivale a cuatro agentes más la coordinación entre ellos; sigue por debajo del costo de un solo agente en EE. UU. según GoodFirms.
       precio: { tipo: "desde", monto: 4800, moneda: "USD" },
       orden: 3,
-      estado: "borrador",
+      estado: "publicado",
     },
   ],
 
@@ -132,7 +131,7 @@ export const contenido = {
       // Precio: Unas 12 horas de análisis, desarrollo y pruebas a la tarifa media de LatAm (Lemon.io 2026).
       precio: { tipo: "desde", monto: 500, moneda: "USD" },
       orden: 1,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "servicio",
@@ -152,7 +151,7 @@ export const contenido = {
       // Precio: Unas 15 horas de desarrollo, almacenamiento y pruebas a la tarifa media de LatAm (Lemon.io 2026).
       precio: { tipo: "desde", monto: 600, moneda: "USD" },
       orden: 2,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "servicio",
@@ -174,7 +173,7 @@ export const contenido = {
       precio: { tipo: "cotizar" },
       destacado: true,
       orden: 3,
-      estado: "borrador",
+      estado: "publicado",
     },
   ],
 

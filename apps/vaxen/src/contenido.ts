@@ -3,10 +3,9 @@ import type { ContenidoMarcaEntrada } from "@ecosistema/contenido";
 /**
  * Contenido de Vaxen.
  *
- * BORRADOR preparado con la información de Fernando y fuentes externas (2026-12-11).
- * Precios, plazos, mensualidades y cantidades dentro de "incluye" son SUPUESTOS por confirmar:
- * por eso todas las ofertas siguen en estado "borrador" (se ven en desarrollo y vista previa,
- * nunca en producción). Para publicar una: confírmala y cambia `estado` a "publicado".
+ * Preparado con la información de Fernando y fuentes externas (2026-12-11). Fernando confirmó
+ * precios, plazos y mensualidades el 2026-12-11: todas las ofertas están publicadas. Para
+ * ocultar una en producción, cambia su `estado` a "borrador".
  *
  * Fuentes de precios (orientativas, de proveedores con interés comercial):
  * - Aurora Inbox, cuánto cuesta un chatbot para WhatsApp en 2026: https://www.aurorainbox.com/?p=38229 (Puesta en marcha de 200 a 1 000 USD; costo por mensaje de Meta)
@@ -61,7 +60,7 @@ export const contenido = {
       // Precio: Aurora Inbox ubica la puesta en marcha de un chatbot con IA entre 200 y 1 000 USD; Atención queda en la parte media con diseño de marca.
       precio: { tipo: "desde", monto: 450, moneda: "USD" },
       orden: 1,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "producto",
@@ -85,7 +84,7 @@ export const contenido = {
       precio: { tipo: "desde", monto: 950, moneda: "USD" },
       destacado: true,
       orden: 2,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "producto",
@@ -107,7 +106,7 @@ export const contenido = {
       // Precio: Cada acción exige conectar y probar un sistema externo; suma unas 25 horas a Ventas a la tarifa media de LatAm (Lemon.io 2026).
       precio: { tipo: "desde", monto: 1900, moneda: "USD" },
       orden: 3,
-      estado: "borrador",
+      estado: "publicado",
     },
   ],
 
@@ -132,7 +131,7 @@ export const contenido = {
       precio: { tipo: "desde", monto: 250, moneda: "USD" },
       destacado: true,
       orden: 1,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "servicio",
@@ -152,7 +151,7 @@ export const contenido = {
       // Precio: Depende de los sistemas, los idiomas y el volumen; se cotiza tras el diagnóstico.
       precio: { tipo: "cotizar" },
       orden: 2,
-      estado: "borrador",
+      estado: "publicado",
     },
   ],
 

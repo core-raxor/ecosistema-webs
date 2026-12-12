@@ -1,12 +1,11 @@
-import { porDefinir, type ContenidoKyrexisEntrada } from "@ecosistema/contenido";
+import type { ContenidoKyrexisEntrada } from "@ecosistema/contenido";
 
 /**
  * Contenido de Kyrexis.
  *
- * BORRADOR preparado con la información de Fernando y fuentes externas (2026-12-11).
- * Precios, plazos, mensualidades y cantidades dentro de "incluye" son SUPUESTOS por confirmar:
- * por eso todas las ofertas siguen en estado "borrador" (se ven en desarrollo y vista previa,
- * nunca en producción). Para publicar una: confírmala y cambia `estado` a "publicado".
+ * Preparado con la información de Fernando y fuentes externas (2026-12-11). Fernando confirmó
+ * precios, plazos y mensualidades el 2026-12-11: todas las ofertas están publicadas. Para
+ * ocultar una en producción, cambia su `estado` a "borrador".
  *
  * Fuentes de precios (orientativas, de proveedores con interés comercial):
  * - Lemon.io, informe de tarifas 2026 (LatAm: 41 USD/h de media): https://lemon.io/salary-report/ (Base de la tarifa por hora de mentorías y servicios)
@@ -27,7 +26,8 @@ export const contenido = {
       "Soy Fernando Paredes Torres. Desde Guayaquil construyo tecnología para negocios de habla hispana.",
     parrafos: [
       "Construyo las seis marcas de este ecosistema: un sistema operativo de negocio, agentes de IA, chatbots, dashboards, webs y apps. Todo el trabajo es en línea, para negocios de cualquier país de habla hispana.",
-      porDefinir("tu historia: cómo empezaste y qué te llevó a construir este ecosistema"),
+      // Pendiente: tu historia (cómo empezaste y qué te llevó a construir este ecosistema).
+      // Fernando la escribirá más adelante; va aquí, como segundo párrafo.
       "Cuando trabajamos juntos no hablas con un equipo de ventas: hablas conmigo. Te escucho, te digo qué creo que te conviene y, si avanzamos, te acompaño en el proceso.",
     ],
   },
@@ -55,7 +55,7 @@ export const contenido = {
       // Precio: Por encima de la tarifa media de un desarrollador en LatAm (unos 41 USD/h, Lemon.io 2026) porque suma preparación y resumen escrito.
       precio: { tipo: "desde", monto: 60, moneda: "USD" },
       orden: 1,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "mentoria",
@@ -78,7 +78,7 @@ export const contenido = {
       precio: { tipo: "desde", monto: 220, moneda: "USD" },
       destacado: true,
       orden: 2,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "mentoria",
@@ -100,7 +100,7 @@ export const contenido = {
       // Precio: Doce sesiones a 50 USD cada una más diagnóstico y plan: el precio por sesión baja a cambio del compromiso de tres meses.
       precio: { tipo: "desde", monto: 600, moneda: "USD" },
       orden: 3,
-      estado: "borrador",
+      estado: "publicado",
     },
   ],
 
@@ -126,7 +126,7 @@ export const contenido = {
       precio: { tipo: "desde", monto: 350, moneda: "USD" },
       destacado: true,
       orden: 1,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "servicio",
@@ -147,7 +147,7 @@ export const contenido = {
       // Precio: Preparación a medida, dos horas en vivo y guía escrita; equivale a unas 9 horas de trabajo senior.
       precio: { tipo: "desde", monto: 400, moneda: "USD" },
       orden: 2,
-      estado: "borrador",
+      estado: "publicado",
     },
     {
       tipo: "servicio",
@@ -168,7 +168,7 @@ export const contenido = {
       // Precio: Unas 14 horas para un proyecto pequeño a tarifa media senior de LatAm (Lemon.io 2026); proyectos grandes se cotizan.
       precio: { tipo: "desde", monto: 600, moneda: "USD" },
       orden: 3,
-      estado: "borrador",
+      estado: "publicado",
     },
   ],
 

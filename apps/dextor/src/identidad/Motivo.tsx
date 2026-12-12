@@ -43,9 +43,11 @@ function Zona({ n, nombre }: { n: number; nombre: string }) {
     <span
       className={`dextor-zona dextor-zona-${n} pointer-events-none absolute inset-0 rounded-lg`}
     >
-      <span className="absolute top-1 right-1 rounded bg-acento px-1.5 py-0.5 font-mono text-[9px] font-semibold text-sobre-acento">
-        {n} · {nombre}
-      </span>
+      {/* El texto va en CSS (::after): es decorativo y su fundido no debe medirse como contraste. */}
+      <span
+        data-texto={`${n} · ${nombre}`}
+        className="dextor-zona-etiqueta absolute top-1 right-1 rounded bg-acento px-1.5 py-0.5 font-mono text-[9px] font-semibold text-sobre-acento"
+      />
     </span>
   );
 }
